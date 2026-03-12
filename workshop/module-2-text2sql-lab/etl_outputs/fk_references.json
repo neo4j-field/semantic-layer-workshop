@@ -1,0 +1,79 @@
+[
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "customers.pk$",
+    "constraint_type": "PRIMARY KEY",
+    "table_name": "customers",
+    "column_name": "customer_id",
+    "ordinal_position": 1,
+    "referenced_table": "customers",
+    "referenced_column": "customer_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "order_items.fk_order",
+    "constraint_type": "FOREIGN KEY",
+    "table_name": "order_items",
+    "column_name": "order_id",
+    "ordinal_position": 1,
+    "referenced_table": "orders",
+    "referenced_column": "order_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "order_items.fk_product",
+    "constraint_type": "FOREIGN KEY",
+    "table_name": "order_items",
+    "column_name": "product_id",
+    "ordinal_position": 1,
+    "referenced_table": "products",
+    "referenced_column": "product_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "order_items.pk$",
+    "constraint_type": "PRIMARY KEY",
+    "table_name": "order_items",
+    "column_name": "order_item_id",
+    "ordinal_position": 1,
+    "referenced_table": "order_items",
+    "referenced_column": "order_item_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "orders.fk_customer",
+    "constraint_type": "FOREIGN KEY",
+    "table_name": "orders",
+    "column_name": "customer_id",
+    "ordinal_position": 1,
+    "referenced_table": "customers",
+    "referenced_column": "customer_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "orders.pk$",
+    "constraint_type": "PRIMARY KEY",
+    "table_name": "orders",
+    "column_name": "order_id",
+    "ordinal_position": 1,
+    "referenced_table": "orders",
+    "referenced_column": "order_id"
+  },
+  {
+    "constraint_catalog": "ai-field-zac",
+    "constraint_schema": "demo_ecommerce",
+    "constraint_name": "products.pk$",
+    "constraint_type": "PRIMARY KEY",
+    "table_name": "products",
+    "column_name": "product_id",
+    "ordinal_position": 1,
+    "referenced_table": "products",
+    "referenced_column": "product_id"
+  }
+]
