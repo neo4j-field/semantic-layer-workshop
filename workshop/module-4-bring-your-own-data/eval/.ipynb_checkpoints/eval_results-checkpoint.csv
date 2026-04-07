@@ -1,0 +1,717 @@
+question_id,question,difficulty,category,expected_tables,baseline_sql,baseline_table_match,baseline_exec_success,baseline_exec_error,semantic_matched_tables,semantic_sql,semantic_table_match,semantic_exec_success,semantic_exec_error
+q001,What are the top 10 programming languages by total bytes of code?,easy,aggregation,languages,"SELECT
+  language.name AS language,
+  SUM(language.bytes) AS total_bytes
+FROM `ai-field-alex-g.github.languages`,
+UNNEST(language) AS language
+GROUP BY language
+ORDER BY total_bytes DESC
+LIMIT 10",True,False,"500 Query exceeded limit for bytes billed: 50000000. 122683392 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 122683392 or higher requ",licenses|contents|sample_contents|sample_commits,"SELECT
+  language,
+  SUM(size) AS total_bytes
+FROM `ai-field-alex-g.github.sample_contents`
+WHERE binary = FALSE
+  AND sample_path IS NOT NULL
+  AND REGEXP_CONTAINS(sample_path, r'\.')
+  AND lower(sample_path) NOT IN ('license', 'readme', 'readme.md', 'copying', 'notice')
+  AND (
+    CASE
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'(^|/)(makefile|gnumakefile)$') THEN 'Makefile'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.py$') THEN 'Python'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.java$') THEN 'Java'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.js$') THEN 'JavaScript'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.ts$') THEN 'TypeScript'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.rb$') THEN 'Ruby'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.go$') THEN 'Go'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.rs$') THEN 'Rust'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.php$') THEN 'PHP'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.c$') THEN 'C'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.h$') THEN 'C/C++ Header'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.cpp$|\.cc$|\.cxx$|\.hpp$|\.hh$|\.hxx$') THEN 'C++'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.cs$') THEN 'C#'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.swift$') THEN 'Swift'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.kt$|\.kts$') THEN 'Kotlin'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.scala$') THEN 'Scala'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.m$') THEN 'Objective-C'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.sh$') THEN 'Shell'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.pl$') THEN 'Perl'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.r$') THEN 'R'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.lua$') THEN 'Lua'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.sql$') THEN 'SQL'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.dart$') THEN 'Dart'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.jl$') THEN 'Julia'
+      WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.hs$') THEN 'Haskell'
+      ELSE 'Other'
+    END
+  ) AS language
+FROM `ai-field-alex-g.github.sample_contents`
+WHERE binary = FALSE
+GROUP BY language
+ORDER BY total_bytes DESC
+LIMIT 10",False,False,"400 Syntax error: Expected end of input but got keyword AS at [38:5]; reason: invalidQuery, location: query, message: Syntax error: Expected end of input but got keyword AS at [38:5]
+
+Location: US
+Job"
+q003,What are the top 10 most-watched repositories?,easy,aggregation,sample_repo,"SELECT
+  repo_name,
+  COUNT(*) AS watch_count
+FROM `ai-field-alex-g.github.files`
+GROUP BY repo_name
+ORDER BY watch_count DESC, repo_name
+LIMIT 10",False,False,"500 Query exceeded limit for bytes billed: 50000000. 53939798016 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 53939798016 or higher ",sample_repos|licenses|files|sample_contents|sample_files|languages|sample_commits,"SELECT
+  repo_name,
+  watch_count
+FROM `ai-field-alex-g.github.sample_repos`
+ORDER BY watch_count DESC, repo_name
+LIMIT 100",False,True,
+q005,How many commits are in the sample?,easy,aggregation,sample_commits,"SELECT COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.sample_commits`",True,True,,commits|sample_commits,"SELECT COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.sample_commits`",True,True,
+q008,What are the most common open source license types?,easy,aggregation,licenses,"SELECT
+  license AS license_type,
+  COUNT(*) AS repo_count
+FROM `ai-field-alex-g.github.licenses`
+WHERE license IS NOT NULL
+GROUP BY license
+ORDER BY repo_count DESC, license_type
+LIMIT 100",True,True,,licenses|sample_files|files|sample_contents|sample_repos|contents|sample_commits|commits,"SELECT
+  l.license AS license_type,
+  COUNT(*) AS repo_count
+FROM `ai-field-alex-g.github.licenses` l
+GROUP BY license_type
+ORDER BY repo_count DESC, license_type
+LIMIT 100",True,True,
+q013,Find commits where the message contains 'bug fix',easy,filter,sample_commits,"SELECT *
+FROM `ai-field-alex-g.github.commits`
+WHERE LOWER(message) LIKE '%bug fix%'
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 910556135424 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 910556135424 or highe",commits|sample_commits,"SELECT
+  commit,
+  tree,
+  parent,
+  author.name AS author_name,
+  author.email AS author_email,
+  author.time_sec AS author_time_sec,
+  author.tz_offset AS author_tz_offset,
+  author.date AS author_date,
+  committer.name AS committer_name,
+  committer.email AS committer_email,
+  committer.time_sec AS committer_time_sec,
+  committer.tz_offset AS committer_tz_offset,
+  committer.date AS committer_date,
+  subject,
+  message,
+  trailer,
+  difference,
+  difference_truncated,
+  repo_name,
+  encoding
+FROM `ai-field-alex-g.github.commits`
+WHERE LOWER(message) LIKE '%bug fix%'
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 910556135424 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 910556135424 or highe"
+q015,How many repositories have more than 1000 watchers?,easy,filter,sample_repo,"SELECT COUNT(DISTINCT repo_name) AS repository_count
+FROM `ai-field-alex-g.github.files`
+WHERE FALSE",False,True,,sample_repos|files|licenses|sample_contents|sample_files|languages|contents,"SELECT COUNT(*) AS repository_count
+FROM `ai-field-alex-g.github.sample_repos`
+WHERE watch_count > 1000",False,True,
+q018,What is the total bytes of JavaScript code across all repositories?,easy,filter,languages,"SELECT SUM(lang.bytes) AS total_javascript_bytes
+FROM `ai-field-alex-g.github.languages`,
+UNNEST(language) AS lang
+WHERE lang.name = 'JavaScript'",True,False,"500 Query exceeded limit for bytes billed: 50000000. 122683392 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 122683392 or higher requ",sample_contents|contents|sample_commits|sample_repos|files|licenses|sample_files,"SELECT SUM(size) AS total_bytes
+FROM `ai-field-alex-g.github.contents`
+WHERE NOT binary
+  AND REGEXP_CONTAINS(LOWER(COALESCE(content, '')), r'javascript') = FALSE
+  AND REGEXP_CONTAINS(LOWER(COALESCE(content, '')), r'\bfunction\b|\bvar\b|\blet\b|\bconst\b|=>|document\.|window\.|console\.') ;",False,False,"500 Query exceeded limit for bytes billed: 50000000. 2668058640384 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 2668058640384 or hig"
+q027,What are the top 5 most common file extensions in the sample?,easy,aggregation,sample_files,"SELECT
+  CASE
+    WHEN REGEXP_CONTAINS(sample_path, r'^[^/]+\.[^./]+$') OR REGEXP_CONTAINS(sample_path, r'\.[^./]+$') THEN LOWER(REGEXP_EXTRACT(sample_path, r'\.([^.\/]+)$'))
+    ELSE '[no_extension]'
+  END AS file_extension,
+  COUNT(*) AS file_count
+FROM `ai-field-alex-g.github.sample_files`
+GROUP BY file_extension
+ORDER BY file_count DESC, file_extension
+LIMIT 5",True,False,"400 Unrecognized name: sample_path at [3:26]; reason: invalidQuery, location: query, message: Unrecognized name: sample_path at [3:26]
+
+Location: US
+Job ID: af58af1d-a48c-47f2-a62c-bd7c824623ac
+",contents|files|sample_files|sample_contents,"SELECT
+  IFNULL(
+    LOWER(REGEXP_EXTRACT(path, r'\.([^.\/]+)$')),
+    '[no_extension]'
+  ) AS file_extension,
+  COUNT(*) AS file_count
+FROM `ai-field-alex-g.github.sample_files`
+GROUP BY file_extension
+ORDER BY file_count DESC, file_extension
+LIMIT 5",True,False,"500 Query exceeded limit for bytes billed: 50000000. 3914334208 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 3914334208 or higher re"
+q030,Which programming language has the most bytes of code overall?,easy,aggregation,languages,"SELECT
+  l.name AS language,
+  SUM(l.bytes) AS total_bytes
+FROM `ai-field-alex-g.github.languages`,
+UNNEST(language) AS l
+GROUP BY language
+ORDER BY total_bytes DESC
+LIMIT 1",True,False,"500 Query exceeded limit for bytes billed: 50000000. 122683392 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 122683392 or higher requ",sample_contents|contents|licenses|commits|sample_commits,"SELECT
+  CASE
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.py$') THEN 'Python'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.java$') THEN 'Java'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.js$') THEN 'JavaScript'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.ts$') THEN 'TypeScript'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.rb$') THEN 'Ruby'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.go$') THEN 'Go'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.php$') THEN 'PHP'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.rs$') THEN 'Rust'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.c$') THEN 'C'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.h$') THEN 'C Header'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.cc$|\.cpp$|\.cxx$|\.hpp$|\.hh$|\.hxx$') THEN 'C++'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.cs$') THEN 'C#'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.swift$') THEN 'Swift'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.kt$|\.kts$') THEN 'Kotlin'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.m$') THEN 'Objective-C'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.scala$') THEN 'Scala'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.r$') THEN 'R'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.jl$') THEN 'Julia'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.sh$') THEN 'Shell'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.lua$') THEN 'Lua'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.dart$') THEN 'Dart'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.erl$|\.hrl$') THEN 'Erlang'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.ex$|\.exs$') THEN 'Elixir'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.pl$|\.pm$') THEN 'Perl'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.html?$') THEN 'HTML'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.css$') THEN 'CSS'
+    WHEN REGEXP_CONTAINS(LOWER(sample_path), r'\.sql$') THEN 'SQL'
+    ELSE 'Other'
+  END AS programming_language,
+  SUM(size) AS total_bytes
+FROM `ai-field-alex-g.github.sample_contents`
+WHERE NOT binary
+GROUP BY programming_language
+ORDER BY total_bytes DESC
+LIMIT 1",False,False,"500 Query exceeded limit for bytes billed: 50000000. 178257920 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 178257920 or higher requ"
+q033,Find commits where the message mentions 'security',easy,filter,sample_commits,"SELECT *
+FROM `ai-field-alex-g.github.commits`
+WHERE LOWER(message) LIKE '%security%'
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 910556135424 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 910556135424 or highe",commits|sample_commits,"SELECT
+  commit,
+  subject,
+  message,
+  author.name AS author_name,
+  committer.name AS committer_name,
+  repo_name
+FROM `ai-field-alex-g.github.commits`
+WHERE LOWER(message) LIKE '%security%'
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 154435321856 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 154435321856 or highe"
+q034,What programming languages are used in the top 10 most-watched repositories?,medium,join,languages|sample_repo,"SELECT
+  f.repo_name,
+  ARRAY_AGG(DISTINCT l.name IGNORE NULLS ORDER BY l.name) AS languages
+FROM (
+  SELECT repo_name
+  FROM `ai-field-alex-g.github.files`
+  GROUP BY repo_name
+  ORDER BY COUNT(*) DESC
+  LIMIT 10
+) AS f
+LEFT JOIN `ai-field-alex-g.github.languages` AS lang
+  ON lang.repo_name = f.repo_name
+LEFT JOIN UNNEST(lang.language) AS l
+GROUP BY f.repo_name
+ORDER BY f.repo_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 54081355776 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 54081355776 or higher ",languages|sample_repos|files|licenses|sample_commits|sample_files|sample_contents,"WITH top_repos AS (
+  SELECT repo_name, watch_count
+  FROM `ai-field-alex-g.github.sample_repos`
+  ORDER BY watch_count DESC
+  LIMIT 10
+)
+SELECT
+  r.repo_name,
+  r.watch_count,
+  l.name AS language_name,
+  l.bytes AS language_bytes
+FROM top_repos r
+LEFT JOIN `ai-field-alex-g.github.languages` lang
+  ON lang.repo_name = r.repo_name
+LEFT JOIN UNNEST(lang.language) AS l
+ORDER BY r.watch_count DESC, r.repo_name, language_bytes DESC, language_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 218103808 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 218103808 or higher requ"
+q035,What license does the most popular repository use?,medium,join,licenses|sample_repo,"SELECT l.license
+FROM `ai-field-alex-g.github.licenses` l
+JOIN (
+  SELECT repo_name
+  FROM `ai-field-alex-g.github.languages`
+  GROUP BY repo_name
+  ORDER BY SUM(language.bytes) DESC
+  LIMIT 1
+) top_repo
+ON l.repo_name = top_repo.repo_name
+LIMIT 100",False,False,"400 Cannot access field bytes on a value with type ARRAY<STRUCT<name STRING, bytes INT64>> at [7:25]; reason: invalidQuery, location: query, message: Cannot access field bytes on a value with type ARR",files|licenses|sample_repos|languages|sample_files|sample_contents,"SELECT l.license
+FROM `ai-field-alex-g.github.sample_repos` sr
+LEFT JOIN `ai-field-alex-g.github.licenses` l
+  ON sr.repo_name = l.repo_name
+ORDER BY sr.watch_count DESC
+LIMIT 1",False,False,"500 Query exceeded limit for bytes billed: 50000000. 121634816 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 121634816 or higher requ"
+q037,Which license type is associated with the highest average watch count?,medium,join,licenses|sample_repo,"SELECT
+  l.license AS license_type,
+  AVG(CAST(f.watch_count AS FLOAT64)) AS avg_watch_count
+FROM `ai-field-alex-g.github.licenses` l
+JOIN `ai-field-alex-g.github.files` f
+  ON l.repo_name = f.repo_name
+GROUP BY license_type
+ORDER BY avg_watch_count DESC
+LIMIT 1",False,False,"400 Name watch_count not found inside f at [3:14]; reason: invalidQuery, location: query, message: Name watch_count not found inside f at [3:14]
+
+Location: US
+Job ID: 7eda3e8f-b251-4b4b-8fc7-f953aa3c4",sample_repos|contents|sample_contents|sample_commits|licenses|languages|commits,"SELECT l.license, AVG(sr.watch_count) AS avg_watch_count
+FROM `ai-field-alex-g.github.sample_repos` sr
+JOIN `ai-field-alex-g.github.licenses` l
+  ON l.repo_name = sr.repo_name
+GROUP BY l.license
+ORDER BY avg_watch_count DESC
+LIMIT 1",False,False,"500 Query exceeded limit for bytes billed: 50000000. 121634816 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 121634816 or higher requ"
+q039,For each programming language what is the average watch count of repositories using it?,medium,join,languages|sample_repo,"SELECT
+  lang.name AS programming_language,
+  AVG(repo.watch_count) AS avg_watch_count
+FROM `ai-field-alex-g.github.languages` l
+CROSS JOIN UNNEST(l.language) AS lang
+JOIN (
+  SELECT
+    repo_name,
+    MAX(watch_count) AS watch_count
+  FROM `ai-field-alex-g.github.sample_files`
+  GROUP BY repo_name
+) AS repo
+ON l.repo_name = repo.repo_name
+GROUP BY programming_language
+ORDER BY avg_watch_count DESC
+LIMIT 100",False,False,"400 Unrecognized name: watch_count at [9:9]; reason: invalidQuery, location: query, message: Unrecognized name: watch_count at [9:9]
+
+Location: US
+Job ID: 07ad4a9f-9e96-4f6a-960c-4e947c27fe22
+",sample_repos|files|licenses|sample_files|contents|sample_commits|commits|sample_contents,"SELECT
+  f.path AS programming_language,
+  AVG(r.watch_count) AS average_watch_count
+FROM `ai-field-alex-g.github.sample_files` f
+JOIN `ai-field-alex-g.github.sample_repos` r
+  ON f.repo_name = r.repo_name
+WHERE REGEXP_CONTAINS(f.path, r'(^|/)([^/]+)\.[A-Za-z0-9]+$')
+GROUP BY programming_language
+ORDER BY average_watch_count DESC
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 5635047424 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 5635047424 or higher re"
+q041,What is the commit count for the top 10 most-watched repositories?,medium,join,sample_commits|sample_repo,"SELECT
+  repo_name,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`,
+UNNEST(repo_name) AS repo_name
+GROUP BY repo_name
+ORDER BY commit_count DESC
+LIMIT 10",False,False,"500 Query exceeded limit for bytes billed: 50000000. 97324630016 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 97324630016 or higher ",sample_repos|commits|files|licenses|sample_commits,"SELECT
+  sr.repo_name,
+  sr.watch_count,
+  COUNT(c.commit) AS commit_count
+FROM `ai-field-alex-g.github.sample_repos` sr
+LEFT JOIN `ai-field-alex-g.github.commits` c
+  ON c.repo_name[SAFE_OFFSET(0)] = sr.repo_name
+GROUP BY sr.repo_name, sr.watch_count
+ORDER BY sr.watch_count DESC, commit_count DESC
+LIMIT 10",False,False,"500 Query exceeded limit for bytes billed: 50000000. 108484624384 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 108484624384 or highe"
+q044,What are the top 5 repos that use Python sorted by watch count?,medium,join,languages|sample_repo,"SELECT
+  repo_name,
+  watch_count
+FROM `ai-field-alex-g.github.repos`
+WHERE EXISTS (
+  SELECT 1
+  FROM `ai-field-alex-g.github.languages` l,
+  UNNEST(l.language) AS lang
+  WHERE l.repo_name = repo_name
+    AND lang.name = 'Python'
+)
+ORDER BY watch_count DESC
+LIMIT 5",False,False,"404 Not found: Table ai-field-alex-g:github.repos was not found in location US; reason: notFound, message: Not found: Table ai-field-alex-g:github.repos was not found in location US
+
+Location: US
+Job ",sample_repos|languages|files|licenses|sample_contents|sample_files|sample_commits,"SELECT
+  r.repo_name,
+  r.watch_count
+FROM `ai-field-alex-g.github.sample_repos` AS r
+JOIN `ai-field-alex-g.github.languages` AS l
+  ON l.repo_name = r.repo_name
+WHERE EXISTS (
+  SELECT 1
+  FROM UNNEST(l.language) AS lang
+  WHERE lang.name = 'Python'
+)
+ORDER BY r.watch_count DESC
+LIMIT 5",False,False,"500 Query exceeded limit for bytes billed: 50000000. 155189248 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 155189248 or higher requ"
+q050,What languages are used in MIT-licensed repositories?,medium,join,languages|licenses,"SELECT
+  l.repo_name,
+  lic.license,
+  lang.name AS language,
+  lang.bytes
+FROM `ai-field-alex-g.github.languages` l
+JOIN `ai-field-alex-g.github.licenses` lic
+  ON l.repo_name = lic.repo_name
+CROSS JOIN UNNEST(l.language) AS lang
+WHERE lic.license = 'mit'
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 313524224 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 313524224 or higher requ",languages|licenses|files|sample_repos|commits|sample_commits|sample_files,"SELECT
+  l.repo_name,
+  lang.name AS language,
+  lang.bytes
+FROM `ai-field-alex-g.github.licenses` AS lic
+JOIN `ai-field-alex-g.github.languages` AS l
+  ON lic.repo_name = l.repo_name
+CROSS JOIN UNNEST(l.language) AS lang
+WHERE lic.license = 'MIT'
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 313524224 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 313524224 or higher requ"
+q053,Which programming languages appear most in MIT-licensed repos?,medium,join,languages|licenses,"SELECT
+  lang.name AS language,
+  COUNT(DISTINCT l.repo_name) AS repo_count
+FROM `ai-field-alex-g.github.languages` AS l
+JOIN `ai-field-alex-g.github.licenses` AS lic
+  ON l.repo_name = lic.repo_name
+CROSS JOIN UNNEST(l.language) AS lang
+WHERE LOWER(lic.license) = 'mit'
+GROUP BY language
+ORDER BY repo_count DESC, language
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 250609664 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 250609664 or higher requ",languages|licenses|sample_repos|files|sample_files|sample_commits|commits,"SELECT
+  lang.name AS programming_language,
+  COUNT(DISTINCT l.repo_name) AS mit_repo_count
+FROM `ai-field-alex-g.github.licenses` l
+JOIN `ai-field-alex-g.github.languages` lang_tbl
+  ON l.repo_name = lang_tbl.repo_name
+CROSS JOIN UNNEST(lang_tbl.language) AS lang
+WHERE l.license = 'mit'
+GROUP BY programming_language
+ORDER BY mit_repo_count DESC, programming_language
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 250609664 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 250609664 or higher requ"
+q059,Show the watch count and license type for the top 20 repos,medium,join,licenses|sample_repo,"SELECT
+  repo_name,
+  watch_count,
+  license
+FROM `ai-field-alex-g.github.repos`
+ORDER BY watch_count DESC
+LIMIT 20",False,False,"404 Not found: Table ai-field-alex-g:github.repos was not found in location US; reason: notFound, message: Not found: Table ai-field-alex-g:github.repos was not found in location US
+
+Location: US
+Job ",sample_repos|languages|licenses|files|contents|sample_files|commits,"SELECT
+  sr.repo_name,
+  sr.watch_count,
+  l.license
+FROM `ai-field-alex-g.github.sample_repos` sr
+LEFT JOIN `ai-field-alex-g.github.licenses` l
+  ON sr.repo_name = l.repo_name
+ORDER BY sr.watch_count DESC
+LIMIT 20;",False,False,"500 Query exceeded limit for bytes billed: 50000000. 121634816 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 121634816 or higher requ"
+q060,What is the most popular programming language among high-traffic repos?,medium,join,languages|sample_repo,"SELECT
+  l.language_name,
+  COUNT(*) AS repo_count
+FROM (
+  SELECT
+    repo_name,
+    language.name AS language_name,
+    language.bytes AS bytes,
+    ROW_NUMBER() OVER (PARTITION BY repo_name ORDER BY language.bytes DESC, language.name) AS rn
+  FROM `ai-field-alex-g.github.languages`,
+  UNNEST(language) AS language
+) l
+JOIN (
+  SELECT repo_name
+  FROM `ai-field-alex-g.github.sample_commits`
+  GROUP BY repo_name
+  HAVING COUNT(*) >= 100
+) h
+ON l.repo_name = h.repo_name
+WHERE l.rn = 1
+GROUP BY l.language_name
+ORDER BY repo_count DESC, l.language_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 216006656 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 216006656 or higher requ",languages|sample_repos|files|sample_files|licenses|sample_commits,"WITH repo_lang AS (
+  SELECT
+    l.repo_name,
+    lang.name AS language_name,
+    sr.watch_count
+  FROM `ai-field-alex-g.github.languages` l
+  JOIN `ai-field-alex-g.github.sample_repos` sr
+    ON l.repo_name = sr.repo_name
+  CROSS JOIN UNNEST(l.language) AS lang
+  WHERE sr.watch_count IS NOT NULL
+),
+high_traffic AS (
+  SELECT *
+  FROM repo_lang
+  WHERE watch_count >= (
+    SELECT APPROX_QUANTILES(watch_count, 100)[OFFSET(90)]
+    FROM `ai-field-alex-g.github.sample_repos`
+    WHERE watch_count IS NOT NULL
+  )
+)
+SELECT
+  language_name,
+  COUNT(DISTINCT repo_name) AS repo_count
+FROM high_traffic
+GROUP BY language_name
+ORDER BY repo_count DESC, language_name
+LIMIT 1",False,False,"500 Query exceeded limit for bytes billed: 50000000. 155189248 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 155189248 or higher requ"
+q067,Who are the top 10 most frequent commit authors by name?,hard,nested_struct,sample_commits,"SELECT
+  author.name AS author_name,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+GROUP BY author_name
+ORDER BY commit_count DESC, author_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 3717201920 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 3717201920 or higher re",commits|sample_commits,"SELECT
+  author.name AS author_name,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+WHERE author.name IS NOT NULL
+GROUP BY author_name
+ORDER BY commit_count DESC, author_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 3717201920 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 3717201920 or higher re"
+q068,What is the distribution of commits by year?,hard,nested_struct,sample_commits,"SELECT
+  EXTRACT(YEAR FROM author.date) AS year,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.sample_commits`
+GROUP BY year
+ORDER BY year
+LIMIT 100",True,True,,commits,"SELECT
+  EXTRACT(YEAR FROM TIMESTAMP_SECONDS(author.date.seconds)) AS year,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+WHERE author.date.seconds IS NOT NULL
+GROUP BY year
+ORDER BY year;",False,False,"500 Query exceeded limit for bytes billed: 50000000. 2123366400 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 2123366400 or higher re"
+q070,What are the most common author email domains?,hard,nested_struct,sample_commits,"SELECT
+  LOWER(REGEXP_EXTRACT(author.email, r'@(.+)$')) AS email_domain,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+WHERE author.email IS NOT NULL
+  AND REGEXP_CONTAINS(author.email, r'@')
+GROUP BY email_domain
+ORDER BY commit_count DESC
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 14485028864 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 14485028864 or higher ",commits|sample_repos|sample_contents|files|licenses|sample_commits,"SELECT
+  LOWER(REGEXP_EXTRACT(author.email, r'@([^>]+)$')) AS email_domain,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+WHERE author.email IS NOT NULL
+GROUP BY email_domain
+ORDER BY commit_count DESC
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 14485028864 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 14485028864 or higher "
+q075,Find commits where the author and committer are different people,hard,nested_struct,sample_commits,"SELECT *
+FROM `ai-field-alex-g.github.sample_commits`
+WHERE author.name != committer.name
+   OR author.email != committer.email
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 2677014528 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 2677014528 or higher re",commits|sample_commits,"SELECT *
+FROM `ai-field-alex-g.github.commits`
+WHERE author.name IS NOT NULL
+  AND committer.name IS NOT NULL
+  AND (author.name != committer.name OR author.email != committer.email)
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 910556135424 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 910556135424 or highe"
+q079,Who are the top committers to the most popular repos?,hard,multi_join,sample_commits|sample_repo,"WITH repo_popularity AS (
+  SELECT
+    repo_name,
+    COUNT(*) AS popularity
+  FROM `ai-field-alex-g.github.sample_files`
+  GROUP BY repo_name
+),
+top_repos AS (
+  SELECT
+    repo_name,
+    popularity
+  FROM repo_popularity
+  ORDER BY popularity DESC
+  LIMIT 100
+),
+commit_counts AS (
+  SELECT
+    sc.repo_name,
+    sc.committer.name AS committer_name,
+    COUNT(*) AS commit_count
+  FROM `ai-field-alex-g.github.sample_commits` sc
+  JOIN top_repos tr
+    ON sc.repo_name = tr.repo_name
+  GROUP BY sc.repo_name, committer_name
+),
+ranked AS (
+  SELECT
+    repo_name,
+    committer_name,
+    commit_count,
+    DENSE_RANK() OVER (PARTITION BY repo_name ORDER BY commit_count DESC) AS rnk
+  FROM commit_counts
+)
+SELECT
+  tr.repo_name,
+  tr.popularity,
+  r.committer_name,
+  r.commit_count
+FROM top_repos tr
+JOIN ranked r
+  ON tr.repo_name = r.repo_name
+WHERE r.rnk <= 5
+ORDER BY tr.popularity DESC, r.commit_count DESC, tr.repo_name, r.committer_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 1729101824 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 1729101824 or higher re",languages|commits|files|licenses|sample_repos|sample_files,"WITH top_repos AS (
+  SELECT
+    repo_name,
+    watch_count
+  FROM `ai-field-alex-g.github.sample_repos`
+  ORDER BY watch_count DESC
+  LIMIT 100
+),
+commit_counts AS (
+  SELECT
+    c.repo_name AS repo_name,
+    c.committer.name AS committer_name,
+    COUNT(*) AS commit_count
+  FROM `ai-field-alex-g.github.commits` c
+  JOIN top_repos r
+    ON c.repo_name = r.repo_name
+  WHERE c.committer.name IS NOT NULL
+  GROUP BY repo_name, committer_name
+),
+ranked AS (
+  SELECT
+    repo_name,
+    committer_name,
+    commit_count,
+    ROW_NUMBER() OVER (PARTITION BY repo_name ORDER BY commit_count DESC, committer_name) AS rn
+  FROM commit_counts
+)
+SELECT
+  r.repo_name,
+  r.watch_count,
+  ranked.committer_name,
+  ranked.commit_count
+FROM top_repos r
+JOIN ranked
+  ON r.repo_name = ranked.repo_name
+WHERE ranked.rn <= 5
+ORDER BY r.watch_count DESC, ranked.commit_count DESC, r.repo_name, ranked.committer_name
+LIMIT 100",False,False,"400 No matching signature for operator = for argument types: ARRAY<STRING>, STRING
+  Signature: T1 = T1
+    Unable to find common supertype for templated argument <T1>
+      Input types for <T1>: {STR"
+q085,For each license type show the total bytes of code across repos using that license,hard,multi_join,languages|licenses,"SELECT
+  l.license AS license_type,
+  SUM(lang.bytes) AS total_code_bytes
+FROM `ai-field-alex-g.github.licenses` AS l
+JOIN `ai-field-alex-g.github.languages` AS lang
+  ON l.repo_name = lang.repo_name
+CROSS JOIN UNNEST(lang.language) AS language
+GROUP BY license_type
+ORDER BY total_code_bytes DESC",True,False,"400 Name bytes not found inside lang at [3:12]; reason: invalidQuery, location: query, message: Name bytes not found inside lang at [3:12]
+
+Location: US
+Job ID: b91d5ecc-cba2-49af-8aaf-095f674a1295
+",licenses|languages|sample_repos|contents|commits|sample_commits|files|sample_files,"SELECT
+  l.license,
+  SUM(lang.bytes) AS total_bytes_of_code
+FROM `ai-field-alex-g.github.licenses` AS l
+JOIN `ai-field-alex-g.github.languages` AS lang
+  ON l.repo_name = lang.repo_name
+CROSS JOIN UNNEST(lang.language) AS lang
+GROUP BY l.license
+ORDER BY total_bytes_of_code DESC",True,False,"400 Duplicate alias lang found at [7:34]; reason: invalidQuery, location: query, message: Duplicate alias lang found at [7:34]
+
+Location: US
+Job ID: f8e09415-1a3b-4cd4-b275-3e7b08fe6f1c
+"
+q088,Who are the most active contributors across all repos?,hard,business_language,sample_commits,"SELECT
+  author.name AS contributor_name,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.commits`
+GROUP BY contributor_name
+ORDER BY commit_count DESC, contributor_name
+LIMIT 100",False,False,"500 Query exceeded limit for bytes billed: 50000000. 3717201920 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 3717201920 or higher re",sample_repos|commits|files|licenses|languages|sample_commits,"SELECT
+  author.name AS contributor_name,
+  COUNT(*) AS commit_count
+FROM `ai-field-alex-g.github.sample_commits`
+WHERE author.name IS NOT NULL
+GROUP BY contributor_name
+ORDER BY commit_count DESC, contributor_name
+LIMIT 100",True,True,
+q090,Which programming language is most widely adopted?,hard,business_language,languages,"SELECT
+  language.name AS programming_language,
+  SUM(language.bytes) AS total_bytes
+FROM `ai-field-alex-g.github.languages`,
+UNNEST(language) AS language
+GROUP BY programming_language
+ORDER BY total_bytes DESC
+LIMIT 1",True,False,"500 Query exceeded limit for bytes billed: 50000000. 122683392 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 122683392 or higher requ",languages|licenses|commits|sample_commits,"SELECT
+  language_name AS programming_language,
+  repo_count
+FROM (
+  SELECT
+    lang.name AS language_name,
+    COUNT(DISTINCT sr.repo_name) AS repo_count,
+    ROW_NUMBER() OVER (ORDER BY COUNT(DISTINCT sr.repo_name) DESC, lang.name) AS rn
+  FROM `ai-field-alex-g.github.sample_commits` sc
+  JOIN `ai-field-alex-g.github.languages` l
+    ON l.repo_name = sc.repo_name
+  CROSS JOIN UNNEST(l.language) AS lang
+  JOIN `ai-field-alex-g.github.sample_commits` sr
+    ON sr.repo_name = sc.repo_name
+  GROUP BY language_name
+)
+WHERE rn = 1
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 153092096 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 153092096 or higher requ"
+q093,What is the dominant language in the open source ecosystem?,hard,business_language,languages,"SELECT
+  language.name AS language,
+  SUM(language.bytes) AS total_bytes
+FROM `ai-field-alex-g.github.languages`,
+UNNEST(language) AS language
+GROUP BY language
+ORDER BY total_bytes DESC
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 122683392 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 122683392 or higher requ",languages|licenses|commits|sample_repos|sample_commits|files,"SELECT l.name AS language, COUNT(*) AS repo_count
+FROM `ai-field-alex-g.github.sample_repos` r
+JOIN `ai-field-alex-g.github.languages` lang
+  ON lang.repo_name = r.repo_name
+CROSS JOIN UNNEST(lang.language) AS l
+GROUP BY language
+ORDER BY repo_count DESC
+LIMIT 100",True,False,"500 Query exceeded limit for bytes billed: 50000000. 152043520 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 152043520 or higher requ"
+q097,Are Go or Rust repos more popular on average?,hard,business_language,languages|sample_repo,"SELECT
+  language_name,
+  AVG(repo_count) AS avg_repos_per_repo_group
+FROM (
+  SELECT
+    l.repo_name,
+    lang.name AS language_name,
+    COUNT(DISTINCT l.repo_name) OVER (PARTITION BY lang.name) AS repo_count
+  FROM `ai-field-alex-g.github.languages` AS l,
+  UNNEST(l.language) AS lang
+  WHERE lang.name IN ('Go', 'Rust')
+)
+GROUP BY language_name
+ORDER BY avg_repos_per_repo_group DESC;",False,False,"500 Query exceeded limit for bytes billed: 50000000. 142606336 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 142606336 or higher requ",languages|sample_repos|files|sample_files|licenses|sample_commits|sample_contents,"SELECT
+  CASE
+    WHEN AVG(CASE WHEN EXISTS (
+      SELECT 1
+      FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+      WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'go'
+    ) THEN r.watch_count END) >
+         AVG(CASE WHEN EXISTS (
+      SELECT 1
+      FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+      WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'rust'
+    ) THEN r.watch_count END)
+    THEN 'Go'
+    WHEN AVG(CASE WHEN EXISTS (
+      SELECT 1
+      FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+      WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'go'
+    ) THEN r.watch_count END) <
+         AVG(CASE WHEN EXISTS (
+      SELECT 1
+      FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+      WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'rust'
+    ) THEN r.watch_count END)
+    THEN 'Rust'
+    ELSE 'Tie'
+  END AS more_popular_on_average,
+  AVG(CASE WHEN EXISTS (
+    SELECT 1
+    FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+    WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'go'
+  ) THEN r.watch_count END) AS avg_watch_count_go,
+  AVG(CASE WHEN EXISTS (
+    SELECT 1
+    FROM `ai-field-alex-g.github.languages` l, UNNEST(l.language) lang
+    WHERE l.repo_name = r.repo_name AND LOWER(lang.name) = 'rust'
+  ) THEN r.watch_count END) AS avg_watch_count_rust
+FROM `ai-field-alex-g.github.sample_repos` r;",False,False,"500 Query exceeded limit for bytes billed: 50000000. 155189248 or higher required.; reason: bytesBilledLimitExceeded, message: Query exceeded limit for bytes billed: 50000000. 155189248 or higher requ"
