@@ -190,17 +190,23 @@ Generate embeddings for the `BusinessTerm` nodes so they appear in vector search
 # Via make command — re-run embeddings for the BusinessTerm label:
 cd text2sql-template/
 uv run -c "
-import asyncio, os
+import os
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
-from openai import AsyncOpenAI
-from semantic_graph.embeddings.openai_embeddings import OpenAIEmbeddingWorkflow
+from openai import OpenAI
+from semantic_graph.embeddings.openai_embeddings import OpenAIEmbeddingsConnector
 
 load_dotenv()
 neo4j_driver = GraphDatabase.driver(os.getenv('NEO4J_URI'), auth=(os.getenv('NEO4J_USERNAME'), os.getenv('NEO4J_PASSWORD')))
-embedding_client = AsyncOpenAI(api_key=os.getenv('OPENAI_API_KEY'))
-workflow = OpenAIEmbeddingWorkflow(embedding_client, 'text-embedding-3-small', 768, neo4j_driver, os.getenv('NEO4J_DATABASE', 'neo4j'))
-asyncio.run(workflow.arun(node_labels=['BusinessTerm']))
+embedding_client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+connector = OpenAIEmbeddingsConnector(
+    client=embedding_client,
+    neo4j_driver=neo4j_driver,
+    embedding_model='text-embedding-3-small',
+    dimensions=768,
+    database_name=os.getenv('NEO4J_DATABASE', 'neo4j'),
+)
+connector.run(node_labels=['BusinessTerm'])
 "
 ```
 
