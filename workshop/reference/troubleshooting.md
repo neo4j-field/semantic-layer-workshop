@@ -148,7 +148,6 @@ gcloud auth application-default login
 ```cypher
 SHOW VECTOR INDEXES
 ```
-If empty, re-run `make create-graph` (embeddings step may have been skipped).
 
 **Cause 2:** Embeddings not generated (all nodes have `embedding: null`).
 
@@ -156,7 +155,7 @@ If empty, re-run `make create-graph` (embeddings step may have been skipped).
 ```cypher
 MATCH (c:Column) WHERE c.embedding IS NULL RETURN count(c)
 ```
-If this returns > 0, embeddings weren't generated. Re-run `make create-graph` (not `make create-graph-no-embeddings`).
+If this returns > 0, embeddings weren't generated. 
 
 **Cause 3:** Similarity threshold too high (default is 0.5).
 
@@ -165,76 +164,3 @@ If this returns > 0, embeddings weren't generated. Re-run `make create-graph` (n
 
 ---
 
-## 6. Agent Produces Wrong SQL
-
-### Agent writes SQL for the wrong tables
-
-**Cause:** Semantic search isn't finding the right columns because descriptions are generic or missing.
-
-**Fix:**
-- Add descriptions to tables/columns via Neo4j Browser:
-  ```cypher
-  MATCH (t:Table {name: 'orders'})
-  SET t.description = 'Contains all customer orders with status and total amount'
-  ```
-  Then re-run embeddings for the Table label.
-
-- Check what semantic search is returning for the question:
-  ```cypher
-  // Test with a proxy embedding (see cypher-queries.md)
-  ```
-
-### Agent references non-existent tables or columns
-
-**Cause:** LLM is hallucinating — not using the schema context provided by the MCP server.
-
-**Fix:**
-- This indicates the `get_metadata_schema_by_semantic_similarity` tool returned no results (empty context)
-- Check: did `make create-graph` complete fully including embeddings?
-- Try: run `make agent` and type `get full schema` — if the agent can list all tables, the graph is loaded but semantic search is failing
-
-### Agent produces syntactically incorrect SQL
-
-**Cause:** LLM model limitation (less common with gpt-4o-mini on standard queries).
-
-**Fix:**
-- Inspect the SQL in the tool trace output
-- Try asking the question with more explicit column references: "sum of total_amount from orders by product category"
-- This is a prompt engineering issue — adding more context to the system prompt can help (beyond workshop scope)
-
----
-
-## 7. Dataplex Connector Limitations
-
-### `google.api_core.exceptions.NotFound: 404 Glossary not found`
-
-**Cause:** `DATAPLEX_GLOSSARY_ID` in `.env` doesn't exist.
-
-**Fix:** Use Option B (manual glossary) in Module 3 instead.
-
-### BusinessTerms loaded but not linked to columns
-
-**Cause:** Dataplex `entityLink` associations between glossary terms and BigQuery columns were not configured in Dataplex.
-
-**Explanation:** The Dataplex connector reads entityLink associations to create `REFERS_TO` relationships. If these aren't set up in Dataplex, terms will load as disconnected nodes.
-
-**Fix:** After running the Dataplex workflow, add manual links via Cypher:
-```cypher
-MATCH (bt:BusinessTerm {name: 'Total Revenue'})
-MATCH (c:Column {name: 'total_amount'})<-[:HAS_COLUMN]-(t:Table {name: 'orders'})
-MERGE (bt)-[:REFERS_TO]->(c)
-```
-
-### No PK/FK information from Dataplex
-
-**Cause:** Dataplex's metadata catalog does not currently expose primary key and foreign key constraint information.
-
-**Explanation:** Unlike the BigQuery INFORMATION_SCHEMA connector, Dataplex reads from the Universal Catalog which doesn't include constraint metadata. FK relationships will be absent from the graph.
-
-**Workaround:** After running the Dataplex workflow, add FK relationships manually:
-```cypher
-MATCH (fk:Column {name: 'customer_id'})<-[:HAS_COLUMN]-(orders:Table {name: 'orders'})
-MATCH (pk:Column {name: 'id'})<-[:HAS_COLUMN]-(customers:Table {name: 'customers'})
-MERGE (fk)-[:REFERENCES]->(pk)
-```
-Or use the BigQuery connector for schema extraction and the Dataplex connector only for glossary.
