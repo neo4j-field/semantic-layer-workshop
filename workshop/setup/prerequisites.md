@@ -114,10 +114,6 @@ Run this checklist the day before the workshop:
 - [ ] `gcloud auth application-default print-access-token` returns a token
 - [ ] BigQuery MCP curl test (above) returns a valid JSON response
 - [ ] Neo4j Browser opens and you can log in at your AuraDB/Desktop URI
-- [ ] `cd text2sql-template && make install` completes without errors
-- [ ] `make load-ecommerce-dataset` completes (creates tables in BigQuery)
-- [ ] `make create-graph` completes (loads metadata into Neo4j)
-- [ ] `make agent` starts, and "What are the total sales by product category?" returns a valid result
 - [ ] Neo4j Browser shows nodes when you run `MATCH (n) RETURN n LIMIT 50`
 
 If any step fails, see [`../reference/troubleshooting.md`](../reference/troubleshooting.md).

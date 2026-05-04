@@ -123,27 +123,4 @@ Use their answers as the test questions. If they've never tried asking in natura
 **If the dataset has no PK/FK constraints:**
 > "Without FK constraints, the LLM doesn't know the join path automatically. We'd address this in the POC either by adding constraints to your schema, or by adding join relationship hints directly to the graph — that's a one-time enrichment step."
 
-**"This is the same code you'd run in production":**
-> "Yes — the only production differences are: running the ETL on a schedule to stay fresh with schema changes, using AuraDB instead of local Neo4j, and optionally connecting the query log pipeline to learn from real usage over time."
 
----
-
-## Resetting to the Sample Dataset
-
-After the demo, reset to the sample dataset for any follow-up demonstrations:
-
-1. Update `.env` back to:
-   ```bash
-   GCP_PROJECT_ID=your-project-id
-   BIGQUERY_DATASET_ID=demo_ecommerce
-   ```
-
-2. Clear Neo4j:
-   ```cypher
-   MATCH (n) DETACH DELETE n
-   ```
-
-3. Re-run:
-   ```bash
-   make create-graph
-   ```
