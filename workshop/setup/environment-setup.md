@@ -1,15 +1,10 @@
 # Environment Setup
 
-**Audience:** SE + technical participants
-**Time needed:** ~20 minutes
-
-Follow these steps to get a running Text2SQL agent before the workshop. You must complete [`prerequisites.md`](prerequisites.md) first.
+Follow these steps to configure your environment before the workshop. Complete [`prerequisites.md`](prerequisites.md) first.
 
 ---
 
 ## Step 1: Install Dependencies
-
-Install all dependencies with `uv`:
 
 ```bash
 uv sync
@@ -17,7 +12,7 @@ uv sync
 
 ---
 
-## Step 3: Configure Environment Variables
+## Step 2: Configure Environment Variables
 
 Copy the example file and fill in your values:
 
@@ -28,36 +23,21 @@ cp .env.example .env
 Open `.env` and set each variable:
 
 ```bash
-# --- Neo4j ---
-# AuraDB: neo4j+s://xxxxxxxx.databases.neo4j.io
-# Desktop: neo4j://localhost:7687
+# GCP project for BigQuery
+GCP_PROJECT_ID=your-gcp-project-id
+
+# BigQuery dataset ID (pre-loaded ACME Corp sample dataset)
+BIGQUERY_DATASET_ID=acme_corp
+
+# Neo4j connection — AuraDB: neo4j+s://xxxxxxxx.databases.neo4j.io
+#                   Desktop:  neo4j://localhost:7687
 NEO4J_URI=neo4j+s://YOUR_AURA_INSTANCE.databases.neo4j.io
-
-NEO4J_USERNAME=neo4j          # Default for both AuraDB and Desktop
-NEO4J_PASSWORD=YOUR_PASSWORD  # Saved from AuraDB creation, or set in Desktop
-
-# The database name — use "neo4j" unless you created a custom database
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=YOUR_PASSWORD
 NEO4J_DATABASE=neo4j
 
-# --- GCP ---
-GCP_PROJECT_ID=your-gcp-project-id       # e.g., "my-project-123"
-GCP_PROJECT_NUMBER=123456789012           # Numeric project number (needed for Dataplex only)
-
-# --- BigQuery ---
-BIGQUERY_DATASET_ID=demo_ecommerce
-BIGQUERY_LOCATION=us  
-
-# --- Dataplex (skip if not using Dataplex) ---
-DATAPLEX_LOCATION=us
-DATAPLEX_GLOSSARY_ID=your-glossary-id
-
-# --- OpenAI ---
+# OpenAI API key (used for embeddings and the LLM agent)
 OPENAI_API_KEY=sk-...your-key-here...
-```
-
-**Find your GCP Project Number:**
-```bash
-gcloud projects describe <YOUR_PROJECT_ID> --format="value(projectNumber)"
 ```
 
 ---

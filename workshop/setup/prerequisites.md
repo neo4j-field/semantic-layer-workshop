@@ -1,8 +1,8 @@
 # Prerequisites
 
-**Complete these at least 1 week before the workshop.**
+**Complete these before the workshop.**
 
-This workshop requires access to GCP (BigQuery + optional Dataplex), Neo4j, and OpenAI. All services have free tiers sufficient for the workshop.
+This workshop requires access to GCP (BigQuery), Neo4j, and OpenAI. All services have free tiers sufficient for the workshop.
 
 ---
 
@@ -19,7 +19,7 @@ This workshop requires access to GCP (BigQuery + optional Dataplex), Neo4j, and 
 
 ### Application Default Credentials (ADC)
 
-The workshop uses ADC for both BigQuery access and the BigQuery MCP server. Run:
+The workshop uses ADC for BigQuery access. Run:
 
 ```bash
 gcloud auth application-default login
@@ -41,7 +41,7 @@ The agent uses the official BigQuery remote MCP server. Enable it for your proje
 gcloud beta services mcp enable bigquery.googleapis.com --project=YOUR_PROJECT_ID
 ```
 
-Test that it's reachable (replace `YOUR_PROJECT_ID` and `YOUR_DATASET_ID`):
+Test that it's reachable (replace `YOUR_PROJECT_ID`):
 ```bash
 curl -k \
   -H "Content-Type: application/json" \
@@ -109,11 +109,10 @@ Expected response: a JSON result containing `{"test": 1}`.
 
 ## 5. Pre-Workshop Smoke Test
 
-Run this checklist the day before the workshop:
+Run this checklist before you start:
 
 - [ ] `gcloud auth application-default print-access-token` returns a token
 - [ ] BigQuery MCP curl test (above) returns a valid JSON response
 - [ ] Neo4j Browser opens and you can log in at your AuraDB/Desktop URI
-- [ ] Neo4j Browser shows nodes when you run `MATCH (n) RETURN n LIMIT 50`
 
 If any step fails, see [`../reference/troubleshooting.md`](../reference/troubleshooting.md).
