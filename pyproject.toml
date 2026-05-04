@@ -5,5 +5,6 @@ description = "A workshop walking through how to build and utilize a semantic la
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "neocarta>=0.2.1",
+    "neocarta>=0.3.0",
+    "python-dotenv>=1.2.2",
 ]
