@@ -6,9 +6,8 @@ Connect Claude Desktop (or any MCP-compatible application) to the semantic layer
 
 ## Prerequisites
 
-- Semantic layer graph built and embeddings generated (Module 2 complete)
+- Semantic layer graph built and accessible (Module 2 complete)
 - Claude Desktop or other MCP application installed
-- `neocarta` MCP server available via `uvx`
 
 ## MCP Configuration
 
@@ -17,9 +16,7 @@ At least two MCP servers are needed:
 * Semantic layer context retrieval MCP server
 * Query execution MCP server
 
-Add both to your Claude Desktop MCP configuration file:
-
-**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+Add both to your MCP configuration file. Below is the Claude Desktop configuration.
 
 ```json
 {
@@ -52,11 +49,13 @@ Add both to your Claude Desktop MCP configuration file:
 }
 ```
 
-Replace all placeholder values with your credentials, then restart Claude Desktop.
+Replace all placeholder values with your credentials, then restart your application.
 
 ## Exploring the ACME Dataset
 
-Once connected, try these questions in Claude Desktop. Watch the tool traces to see how the semantic layer is informing query generation.
+Once connected, try these questions. Watch the tool traces to see how the semantic layer is informing query generation.
+
+TODO: need to generate example questions
 
 ## What's Next
 

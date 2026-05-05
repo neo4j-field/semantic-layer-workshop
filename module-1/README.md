@@ -2,47 +2,43 @@
 
 ## The Problem
 
-Large language models are poor at generating SQL out of the box. They don't know your schema, your join conditions, or your business terminology — so they hallucinate table names, use the wrong columns, and fail silently on multi-table queries.
+Large language models have become compentent at generating queries, but struggle with large complex data landscapes. They don't know your schema, your business terminology or how to use the underlying data. This leads to hallucinations, excessive clarifications and longer processing times.
 
-The core issue: the LLM needs to understand your data **before** it writes SQL.
+The core issue is that LLMs not only need to generate queries, they also must understand the underlying data and how to use it effectively.
 
 ## The Solution: A Semantic Layer in Neo4j
 
-A semantic layer is a graph that describes your data warehouse — tables, columns, foreign key relationships, and business terminology — in a form the LLM can search and reason over.
-
-At query time:
-1. The agent embeds the user's question and runs a vector similarity search against the Neo4j graph
-2. Neo4j returns the most relevant tables and columns, along with their join paths
-3. The LLM generates SQL using only the relevant schema — no hallucination required
-4. The SQL is executed against BigQuery and the result is returned
+A semantic layer is a graph that describes your data landascape — tables, columns, connections, business terminology and more. This provides an easily searchable knowledge graph that incorporates similarity search and graph traversal. By explicitly persisting the connections between data assets, the graph can return rich, precise context for query generation, routing and data discovery.
 
 ## Why Graph?
 
-A flat list of tables and column descriptions (vector RAG) finds similar columns but loses structural information. A graph preserves:
+A flat list of tables and column descriptions finds similar columns but loses structural information. 
+The graph we will build today preserves the following:
 
-- **Foreign key relationships** — exact join paths between tables
-- **Business terminology** — `BusinessTerm` nodes linked to the columns they map to
+- **Data relationships** — exact join paths between tables
+- **Business terminology** — `BusinessTerm` nodes linked to the columns and tables they map to
 - **Hierarchy** — `Database → Schema → Table → Column` for scoped search
 
 This is the difference between "these columns sound relevant" and "here is the exact JOIN path to answer this question."
 
 ## Architecture
 
-```
-BigQuery                    Neo4j (Semantic Layer)
-──────────                  ──────────────────────
-INFORMATION_SCHEMA   →ETL→  Database
-table descriptions          └── Schema
-column descriptions             └── Table
-foreign keys                        └── Column ←── BusinessTerm
-                                        │
-                                    REFERENCES
-                                        │
-                                    Column (target)
+The following is a high level architecture diagram for a semantic layer backed application.
 
-At query time:
-  User question → embedding → vector search → TableContext → LLM → SQL → BigQuery
-```
+![semantic-layer-app-architecture](../images/semantic-layer-architecture-4.png)
+
+<ol start="0">
+  <li>Ingest data sources to create Semantic Layer in Neo4j</li>
+  <li>User interacts with Consumption Layer</li>
+  <li>Request is passed to Agent Layer</li>
+  <li>Agent chooses to invoke Context MCP server tool</li>
+  <li>Context MCP server tool retrieves context</li>
+  <li>Agent uses context to generate query and invokes Query MCP server tool</li>
+  <li>Query MCP server tool executes query against database and returns results</li>
+  <li>Agent formats response and passes to Consumption Layer</li>
+  <li>User receives formatted response</li>
+  <li>User feedback and agent generated memories are stored in Semantic Layer</li>
+</ol>
 
 ## What's Next
 

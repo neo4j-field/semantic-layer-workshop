@@ -6,6 +6,8 @@ A hands-on workshop for building a **semantic layer** on top of a relational dat
 
 A graph-based semantic layer that sits between an AI agent and BigQuery. The agent uses Neo4j to find the right tables and columns for any natural language question, then generates and executes the SQL.
 
+![simple-graph-example](images/tables-columns-both.png)
+
 ```
 Natural language question
         ↓

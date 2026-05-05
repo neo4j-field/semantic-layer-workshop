@@ -20,7 +20,7 @@ Extracts the ACME Corp schema from BigQuery and loads it into Neo4j:
 Enriches the metadata graph with business terminology from the demo CSV glossary:
 
 1. Load `Glossary → Category → BusinessTerm` nodes from `datasets/demo/csv/`
-2. Create `TAGGED_WITH` relationships linking columns to business terms
+2. Create `TAGGED_WITH` relationships linking columns and tables to business terms
 3. Generate vector embeddings on `BusinessTerm` nodes
 4. Explore the enriched graph
 
@@ -47,6 +47,12 @@ The ACME Corp dataset is a fictional B2B SaaS company with 33 tables spanning:
 | Projects | projects, project_assignments |
 | Vendors | vendors, vendor_contracts |
 | Web | web_events |
+
+## Graph Data Model
+
+Our semantic layer graph will adhere to the following data model. 
+
+![graph-data-model](../images/glossary-metadata-data-model-1.png)
 
 ## What's Next
 
