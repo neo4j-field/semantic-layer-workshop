@@ -8,7 +8,18 @@ The core issue is that LLMs not only need to generate queries, they also must un
 
 ## The Solution: A Semantic Layer in Neo4j
 
-A semantic layer is a graph that describes your data landscape — tables, columns, connections, business terminology and more. This provides an easily searchable knowledge graph that incorporates similarity search and graph traversal. By explicitly persisting the connections between data assets, the graph can return rich, precise context for query generation, routing and data discovery.
+A semantic layer is a graph that describes your data landscape: tables, columns, connections, business terminology and more. This provides an easily searchable knowledge graph that incorporates similarity search and graph traversal. By explicitly persisting the connections between data assets, the graph can return rich, precise context for query generation, routing and data discovery.
+
+**High Level Benefits**
+
+- Decreased hallucinations
+- Decreased token counts
+- Decreased processing costs
+- Increased query accuracy
+
+Below is a simple architecture diagram demonstrating how many databases may be incorporated into a unified semantic layer graph.
+
+![simple-architecture](../images/simple-semantic-layer-architecture.png)
 
 ## Why Graph?
 

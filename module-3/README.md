@@ -7,14 +7,15 @@ Connect Claude Desktop (or any MCP-compatible application) to the semantic layer
 ## Prerequisites
 
 - Semantic layer graph built and accessible (Module 2 complete)
-- Claude Desktop installed — download at [claude.ai/download](https://claude.ai/download)
+- Agentic application installed or accessible
+  - [Claude Desktop Install](https://claude.ai/download)
 
 ## MCP Configuration
 
 At least two MCP servers are needed:
 
-* Semantic layer context retrieval MCP server
-* Query execution MCP server
+* Semantic layer context retrieval MCP server (neocarta MCP server)
+* Query execution MCP server (BigQuery MCP server)
 
 Add both to your MCP configuration file. Below is the Claude Desktop configuration.
 
@@ -50,6 +51,20 @@ Add both to your MCP configuration file. Below is the Claude Desktop configurati
 ```
 
 Replace all placeholder values with your credentials, then restart your application.
+
+Note that in order to effectively use the Neo4j semantic layer, you may need to disable tooling in the query MCP server. For example, the BigQuery MCP server exposes tools to gather schema components before query generation. These tools may be disabled in you agent application.
+
+| Tool | Enabled |
+|------|---------|
+| `list_dataset_ids` | ❌ |
+| `search_catalog` | ❌ |
+| `get_dataset_info` | ❌ |
+| `ask_data_insights` | ❌ |
+| `list_table_ids` | ❌ |
+| `analyze_contribution` | ❌ |
+| `get_table_info` | ❌ |
+| `forecast` | ❌ |
+| `execute_sql` | ✅ |
 
 ## Exploring the ACME Dataset
 

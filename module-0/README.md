@@ -1,6 +1,6 @@
-# Prerequisites
+# Setup
 
-**Complete these before the workshop.**
+**Complete this before starting Module 1.**
 
 This workshop requires access to GCP (BigQuery), Neo4j, and OpenAI. All services have free tiers sufficient for the workshop.
 
@@ -12,7 +12,7 @@ This workshop requires access to GCP (BigQuery), Neo4j, and OpenAI. All services
 
 The workshop uses `gcloud` to authenticate with BigQuery. Install it before proceeding.
 
-[Google Cloud CLI Install Documentation](https://docs.cloud.google.com/sdk/docs/install-sdk)
+[Google Cloud CLI Install Documentation](https://cloud.google.com/sdk/docs/install)
 
 Verify installation:
 ```bash
@@ -82,7 +82,7 @@ Expected response: a JSON result containing `{"test": 1}`.
 
 ### Option A: AuraDB Free Tier (Recommended)
 
-1. Sign up for AuraDB (https://neo4j.com/product/auradb/)
+1. Sign up at [neo4j.com/product/auradb](https://neo4j.com/product/auradb/)
 2. Create a **Free** instance (no credit card required)
 3. Note the connection URI (format: `neo4j+s://xxxxxxxx.databases.neo4j.io`), username (`neo4j`), and the password shown at creation time
 4. **Save the password immediately** — AuraDB only shows it once
@@ -121,7 +121,6 @@ Open [localhost:7474](http://localhost:7474) in a browser to verify Neo4j is run
 
 OpenAI is used **only for generating embeddings** (Module 2 and the MCP server). Module 3 may be completed with any agentic application.
 
-
 ---
 
 ## 4. Python Environment
@@ -135,9 +134,47 @@ OpenAI is used **only for generating embeddings** (Module 2 and the MCP server).
 
 ---
 
-## 5. Pre-Workshop Smoke Test
+## 5. Environment Setup
 
-Run this checklist before you start:
+Clone the repo and install dependencies:
+
+```bash
+git clone https://github.com/neo4j-field/semantic-layer-workshop.git
+cd semantic-layer-workshop
+uv sync
+```
+
+Copy the example env file and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and set each variable:
+
+```bash
+# GCP project for BigQuery
+GCP_PROJECT_ID=your-gcp-project-id
+
+# BigQuery dataset ID (pre-loaded ACME Corp sample dataset)
+BIGQUERY_DATASET_ID=acme_corp
+
+# Neo4j connection — AuraDB: neo4j+s://xxxxxxxx.databases.neo4j.io
+#                   Desktop/Docker: bolt://localhost:7687
+NEO4J_URI=neo4j+s://YOUR_AURA_INSTANCE.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=YOUR_PASSWORD
+NEO4J_DATABASE=neo4j
+
+# OpenAI API key (used for embeddings)
+OPENAI_API_KEY=sk-...your-key-here...
+```
+
+---
+
+## 6. Pre-Workshop Smoke Test
+
+Run this checklist before starting Module 1:
 
 - [ ] `gcloud --version` prints a version string
 - [ ] `gcloud auth application-default print-access-token` returns a token
@@ -147,3 +184,7 @@ Run this checklist before you start:
 - [ ] `uv --version` prints a version string
 
 If any step fails, see [`../reference/troubleshooting.md`](../reference/troubleshooting.md).
+
+---
+
+→ [Module 1: Introduction](../module-1/README.md)

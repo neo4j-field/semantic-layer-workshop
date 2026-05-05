@@ -16,7 +16,7 @@ Once loaded, connect the same MCP server to query your data.
 
 1. Add your schema CSV files to `datasets/user/csv/`
 2. Run the notebook: [`4_bring_your_own_data.ipynb`](4_bring_your_own_data.ipynb)
-3. Connect an agent application using the MCP config in [Module 3](../module-3/README.md)
+3. Connect an agent using the MCP config in [Module 3](../module-3/README.md)
 
 ## CSV File Reference
 
