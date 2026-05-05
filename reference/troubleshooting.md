@@ -66,7 +66,7 @@ Then re-run the failing command.
 **Cause:** `BIGQUERY_DATASET_ID` in `.env` doesn't exist in the project, or `GCP_PROJECT_ID` is wrong.
 
 **Fix:**
-- Run `make load-ecommerce-dataset` if you haven't created the sample dataset yet
+- Run notebook `2a_build_metadata_graph.ipynb` to load the Acme BigQuery dataset
 - Verify dataset exists: `bq ls --project_id=YOUR_PROJECT_ID`
 - Check `.env` values match your project and dataset
 
@@ -119,8 +119,7 @@ gcloud auth application-default login
 
 **Fix:**
 - The embedding workflow processes in batches of 100 nodes with automatic retry
-- If persistent: wait 60 seconds and re-run `make create-graph`
-- For the workshop dataset (~20 columns), this should not occur
+- If persistent: wait 60 seconds and re-run the embeddings cell in the notebook
 
 ### `openai.BadRequestError: 400 invalid dimensions`
 

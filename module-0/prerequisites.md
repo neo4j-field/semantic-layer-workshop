@@ -8,6 +8,19 @@ This workshop requires access to GCP (BigQuery), Neo4j, and OpenAI. All services
 
 ## 1. GCP Requirements
 
+### Google Cloud CLI (`gcloud`)
+
+The workshop uses `gcloud` to authenticate with BigQuery. Install it before proceeding.
+
+[Google Cloud CLI Install Documentation](https://docs.cloud.google.com/sdk/docs/install-sdk)
+
+Verify installation:
+```bash
+gcloud --version
+```
+
+---
+
 ### Project & BigQuery
 
 - A GCP project with billing enabled (BigQuery free tier is sufficient for the sample dataset)
@@ -80,7 +93,23 @@ Expected response: a JSON result containing `{"test": 1}`.
 2. Create a new project and local DBMS
 3. Start the DBMS; note URI (`bolt://localhost:7687`), username (`neo4j`), password
 
-**Required version:** Neo4j 5.x or higher (for vector index support). AuraDB free tier uses Neo4j 5 by default.
+### Option C: Docker
+
+If you have Docker installed, run a single command:
+
+```bash
+docker run \
+  --name neo4j \
+  -p 7474:7474 -p 7687:7687 \
+  -e NEO4J_AUTH=neo4j/password \
+  neo4j:latest
+```
+
+Connection details: URI `bolt://localhost:7687`, username `neo4j`, password `password`.
+
+Open [localhost:7474](http://localhost:7474) in a browser to verify Neo4j is running.
+
+**Required version:** Neo4j 5.x or higher (for vector index support). AuraDB free tier uses the latest Neo4j version by default.
 
 ---
 
@@ -88,11 +117,10 @@ Expected response: a JSON result containing `{"test": 1}`.
 
 - Create or log in to an account at [platform.openai.com](https://platform.openai.com)
 - Generate an API key: Settings → API Keys → Create new secret key
-- Ensure the key has access to:
-  - `text-embedding-3-small` (embeddings)
-  - `gpt-4o-mini` (agent LLM)
+- Ensure the key has access to `text-embedding-3-small`
 
-**Estimated token cost for the workshop:** ~$0.50 total (embeddings are cheap; gpt-4o-mini is ~$0.15/1M tokens).
+OpenAI is used **only for generating embeddings** (Module 2 and the MCP server). Module 3 may be completed with any agentic application.
+
 
 ---
 
@@ -111,8 +139,11 @@ Expected response: a JSON result containing `{"test": 1}`.
 
 Run this checklist before you start:
 
+- [ ] `gcloud --version` prints a version string
 - [ ] `gcloud auth application-default print-access-token` returns a token
 - [ ] BigQuery MCP curl test (above) returns a valid JSON response
-- [ ] Neo4j Browser opens and you can log in at your AuraDB/Desktop URI
+- [ ] Neo4j Browser opens and you can log in at your AuraDB/Desktop/Docker URI
+- [ ] `python3 --version` shows 3.12 or higher
+- [ ] `uv --version` prints a version string
 
 If any step fails, see [`../reference/troubleshooting.md`](../reference/troubleshooting.md).
