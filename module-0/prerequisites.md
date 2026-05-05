@@ -82,7 +82,7 @@ Expected response: a JSON result containing `{"test": 1}`.
 
 ### Option A: AuraDB Free Tier (Recommended)
 
-1. Sign up at [neo4j.com/cloud/aura](https://neo4j.com/cloud/aura/)
+1. Sign up for AuraDB (https://neo4j.com/product/auradb/)
 2. Create a **Free** instance (no credit card required)
 3. Note the connection URI (format: `neo4j+s://xxxxxxxx.databases.neo4j.io`), username (`neo4j`), and the password shown at creation time
 4. **Save the password immediately** — AuraDB only shows it once

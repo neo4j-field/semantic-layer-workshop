@@ -129,11 +129,12 @@ gcloud auth application-default login
 - The workshop uses `text-embedding-3-small` with 768 dimensions
 - If you change the model or dimensions, you must delete the vector indexes and regenerate:
   ```cypher
-  // Drop and recreate indexes:
-  DROP INDEX column_vector_index IF EXISTS
-  DROP INDEX table_vector_index IF EXISTS
-  // Then re-run: make create-graph
+  DROP INDEX column_vector_index IF EXISTS;
+  DROP INDEX table_vector_index IF EXISTS;
+  DROP INDEX schema_vector_index IF EXISTS;
+  DROP INDEX business_term_vector_index IF EXISTS;
   ```
+  Then re-run the embeddings cell in `2a_build_metadata_graph.ipynb`.
 
 ---
 
