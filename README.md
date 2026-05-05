@@ -1,50 +1,56 @@
-# text2sql-workshop
+# Neo4j Semantic Layer Workshop
 
-Internal workshop delivery repo for the **Text2SQL with Neo4j** SE workshop. This repo contains all facilitator materials, lab guides, and references the [`text2sql-template`](https://github.com/neo4j-field/text2sql-template) lab code as a Git submodule.
+A hands-on workshop for building a **semantic layer** on top of a relational data warehouse using Neo4j — enabling accurate natural language to SQL with an AI agent.
 
----
+## What You'll Build
+
+A graph-based semantic layer that sits between an AI agent and BigQuery. The agent uses Neo4j to find the right tables and columns for any natural language question, then generates and executes the SQL.
+
+```
+Natural language question
+        ↓
+  Neo4j (semantic search)
+  → returns relevant tables, columns, FK paths
+        ↓
+  LLM (SQL generation)
+        ↓
+  BigQuery (execution)
+        ↓
+  Answer
+```
+
+## Modules
+
+| Module | Description |
+|--------|-------------|
+| [Module 1: Introduction](workshop/module-1/README.md) | Why semantic layers, why graph, how the architecture works |
+| [Module 2: Build the Semantic Layer](workshop/module-2/README.md) | ETL pipeline: BigQuery → Neo4j graph + vector embeddings |
+| [Module 3: Run an Agent](workshop/module-3/README.md) | Connect Claude Desktop via MCP and explore the ACME dataset |
+| [Module 4: Bring Your Own Data](workshop/module-4/README.md) | Load any schema into Neo4j using CSV files |
 
 ## Getting Started
 
-**Clone the repo with the submodule in one command:**
+**1. Complete the prerequisites** (accounts and API keys):
+
+→ [`workshop/setup/prerequisites.md`](workshop/setup/prerequisites.md)
+
+**2. Set up your environment:**
 
 ```bash
-git clone --recurse-submodules https://github.com/neo4j-field/text2sql-workshop.git
+git clone https://github.com/neo4j-field/semantic-layer-workshop.git
+cd semantic-layer-workshop
+uv sync
+cp .env.example .env
+# Edit .env with your credentials
 ```
 
-> ⚠️ If you cloned without `--recurse-submodules` and `text2sql-template/` is empty, run:
-> ```bash
-> git submodule update --init --recursive
-> ```
+→ [`workshop/setup/environment-setup.md`](workshop/setup/environment-setup.md)
 
----
+**3. Start with Module 1** — [`workshop/module-1/README.md`](workshop/module-1/README.md)
 
-## Updating the Submodule
+## Requirements
 
-The `text2sql-template` submodule is pinned to a specific commit. To pull in the latest changes from the template repo:
-
-```bash
-# Pull latest from text2sql-template
-git submodule update --remote text2sql-template
-
-# Review what changed
-git diff text2sql-template
-
-# Commit the updated pointer
-git add text2sql-template
-git commit -m "chore: update text2sql-template submodule to latest"
-git push origin main
-```
-
-> The workshop repo doesn't auto-sync with the template — this is intentional so that workshop delivery is always against a known stable version. Only update the submodule when you've verified the template changes are workshop-ready.
-
----
-
-## Submodule Reference
-
-| Field | Value |
-|---|---|
-| Repo | [neo4j-field/text2sql-template](https://github.com/neo4j-field/text2sql-template) |
-| Visibility | Public (in future?) |
-| Local path | `text2sql-template/` |
-| Pinned to | See `.gitmodules` |
+- Python 3.12+, [uv](https://docs.astral.sh/uv/)
+- Google Cloud project with BigQuery enabled
+- Neo4j instance ([AuraDB Free](https://neo4j.com/cloud/aura/) or Desktop)
+- OpenAI API key
