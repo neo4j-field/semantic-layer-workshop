@@ -13,7 +13,7 @@ By the end of the workshop, you'll be able to ask questions like _"Which custome
 ```
 Natural language question
         ↓
-  Neo4j (semantic search)
+  Neo4j (semantic search + graph traversal)
   → returns relevant tables, columns, FK paths
         ↓
   LLM (SQL generation)
@@ -27,7 +27,7 @@ Natural language question
 
 | Module | Description |
 |--------|-------------|
-| [Setup](module-0/prerequisites.md) | Accounts, API keys, and environment configuration |
+| [Setup](module-0/README.md) | Accounts, API keys, and environment configuration |
 | [Module 1: Introduction](module-1/README.md) | Why semantic layers, why graph, how the architecture works |
 | [Module 2: Build the Semantic Layer](module-2/README.md) | ETL pipeline: BigQuery → Neo4j graph + vector embeddings |
 | [Module 3: Run an Agent](module-3/README.md) | Connect Claude Desktop via MCP and explore the ACME dataset |
@@ -35,23 +35,11 @@ Natural language question
 
 ## Getting Started
 
-**1. Complete the prerequisites** (accounts and API keys):
+**1. Complete setup** (accounts, API keys, and environment):
 
-→ [`module-0/prerequisites.md`](module-0/prerequisites.md)
+→ [`module-0/README.md`](module-0/README.md)
 
-**2. Set up your environment:**
-
-```bash
-git clone https://github.com/neo4j-field/semantic-layer-workshop.git
-cd semantic-layer-workshop
-uv sync
-cp .env.example .env
-# Edit .env with your credentials
-```
-
-→ [`module-0/environment-setup.md`](module-0/environment-setup.md)
-
-**3. Start with Module 1** — [`module-1/README.md`](module-1/README.md)
+**2. Start with Module 1** — [`module-1/README.md`](module-1/README.md)
 
 ## Requirements
 
