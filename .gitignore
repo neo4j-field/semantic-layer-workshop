@@ -13,7 +13,7 @@ __pycache__/
 
 # Environment
 .env
-.env.*
 
 # OS
 .DS_Store
+how-to-run/

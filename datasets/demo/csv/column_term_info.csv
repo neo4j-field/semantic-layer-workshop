@@ -1,0 +1,87 @@
+database_name,schema_name,table_name,column_name,glossary_name,category_name,term_name
+ai-field-alex-g,acme_corp,subscriptions,arr_usd,acme_corp_glossary,revenue_and_billing,Annual Recurring Revenue (ARR)
+ai-field-alex-g,acme_corp,subscriptions,mrr_usd,acme_corp_glossary,revenue_and_billing,Monthly Recurring Revenue (MRR)
+ai-field-alex-g,acme_corp,subscriptions,status,acme_corp_glossary,revenue_and_billing,Churn
+ai-field-alex-g,acme_corp,subscriptions,cancelled_date,acme_corp_glossary,revenue_and_billing,Churn
+ai-field-alex-g,acme_corp,customers,status,acme_corp_glossary,revenue_and_billing,Churn
+ai-field-alex-g,acme_corp,subscriptions,renewal_date,acme_corp_glossary,revenue_and_billing,Renewal Date
+ai-field-alex-g,acme_corp,subscriptions,billing_cycle,acme_corp_glossary,revenue_and_billing,Billing Cycle
+ai-field-alex-g,acme_corp,orders,total_usd,acme_corp_glossary,revenue_and_billing,Order Revenue
+ai-field-alex-g,acme_corp,orders,subtotal_usd,acme_corp_glossary,revenue_and_billing,Order Revenue
+ai-field-alex-g,acme_corp,orders,status,acme_corp_glossary,revenue_and_billing,Order Revenue
+ai-field-alex-g,acme_corp,invoices,status,acme_corp_glossary,revenue_and_billing,Outstanding Invoice
+ai-field-alex-g,acme_corp,invoices,due_date,acme_corp_glossary,revenue_and_billing,Outstanding Invoice
+ai-field-alex-g,acme_corp,invoices,paid_at,acme_corp_glossary,revenue_and_billing,Outstanding Invoice
+ai-field-alex-g,acme_corp,subscriptions,seats,acme_corp_glossary,revenue_and_billing,Seats
+ai-field-alex-g,acme_corp,subscriptions,plan_name,acme_corp_glossary,revenue_and_billing,Plan
+ai-field-alex-g,acme_corp,opportunities,stage,acme_corp_glossary,sales_and_pipeline,Pipeline Stage
+ai-field-alex-g,acme_corp,opportunities,amount_usd,acme_corp_glossary,sales_and_pipeline,Deal Amount
+ai-field-alex-g,acme_corp,quotes,total_amount_usd,acme_corp_glossary,sales_and_pipeline,Deal Amount
+ai-field-alex-g,acme_corp,opportunities,probability,acme_corp_glossary,sales_and_pipeline,Win Probability
+ai-field-alex-g,acme_corp,opportunities,amount_usd,acme_corp_glossary,sales_and_pipeline,Weighted Pipeline
+ai-field-alex-g,acme_corp,opportunities,probability,acme_corp_glossary,sales_and_pipeline,Weighted Pipeline
+ai-field-alex-g,acme_corp,opportunities,stage,acme_corp_glossary,sales_and_pipeline,Closed Won
+ai-field-alex-g,acme_corp,opportunities,closed_at,acme_corp_glossary,sales_and_pipeline,Closed Won
+ai-field-alex-g,acme_corp,opportunities,amount_usd,acme_corp_glossary,sales_and_pipeline,Bookings
+ai-field-alex-g,acme_corp,opportunities,stage,acme_corp_glossary,sales_and_pipeline,Bookings
+ai-field-alex-g,acme_corp,opportunities,closed_at,acme_corp_glossary,sales_and_pipeline,Bookings
+ai-field-alex-g,acme_corp,opportunities,loss_reason,acme_corp_glossary,sales_and_pipeline,Loss Reason
+ai-field-alex-g,acme_corp,quotes,discount_pct,acme_corp_glossary,sales_and_pipeline,Discount
+ai-field-alex-g,acme_corp,opportunities,owner_employee_id,acme_corp_glossary,sales_and_pipeline,Account Executive (AE)
+ai-field-alex-g,acme_corp,customers,account_owner_id,acme_corp_glossary,sales_and_pipeline,Account Executive (AE)
+ai-field-alex-g,acme_corp,orders,sales_rep_id,acme_corp_glossary,sales_and_pipeline,Account Executive (AE)
+ai-field-alex-g,acme_corp,opportunities,close_date,acme_corp_glossary,sales_and_pipeline,Close Date
+ai-field-alex-g,acme_corp,opportunities,closed_at,acme_corp_glossary,sales_and_pipeline,Close Date
+ai-field-alex-g,acme_corp,customers,segment,acme_corp_glossary,customer_and_account,Customer Segment
+ai-field-alex-g,acme_corp,customers,lifetime_value_usd,acme_corp_glossary,customer_and_account,Lifetime Value (LTV)
+ai-field-alex-g,acme_corp,customers,acquired_date,acme_corp_glossary,customer_and_account,Customer Acquisition Date
+ai-field-alex-g,acme_corp,customers,health_score,acme_corp_glossary,customer_and_account,Health Score
+ai-field-alex-g,acme_corp,customers,status,acme_corp_glossary,customer_and_account,Account Status
+ai-field-alex-g,acme_corp,customer_contacts,is_primary,acme_corp_glossary,customer_and_account,Customer Contact
+ai-field-alex-g,acme_corp,customer_contacts,is_decision_maker,acme_corp_glossary,customer_and_account,Customer Contact
+ai-field-alex-g,acme_corp,customer_contacts,is_decision_maker,acme_corp_glossary,customer_and_account,Decision Maker
+ai-field-alex-g,acme_corp,subscriptions,owner_employee_id,acme_corp_glossary,customer_and_account,Customer Success Manager (CSM)
+ai-field-alex-g,acme_corp,customers,account_owner_id,acme_corp_glossary,customer_and_account,Customer Success Manager (CSM)
+ai-field-alex-g,acme_corp,leads,source,acme_corp_glossary,marketing_and_demand_generation,Lead Source
+ai-field-alex-g,acme_corp,leads,score,acme_corp_glossary,marketing_and_demand_generation,Lead Score
+ai-field-alex-g,acme_corp,leads,status,acme_corp_glossary,marketing_and_demand_generation,Lead Conversion
+ai-field-alex-g,acme_corp,leads,converted_customer_id,acme_corp_glossary,marketing_and_demand_generation,Lead Conversion
+ai-field-alex-g,acme_corp,leads,converted_at,acme_corp_glossary,marketing_and_demand_generation,Lead Conversion
+ai-field-alex-g,acme_corp,campaigns,channel,acme_corp_glossary,marketing_and_demand_generation,Campaign Channel
+ai-field-alex-g,acme_corp,campaigns,budget_usd,acme_corp_glossary,marketing_and_demand_generation,Campaign Budget
+ai-field-alex-g,acme_corp,campaigns,spend_usd,acme_corp_glossary,marketing_and_demand_generation,Campaign Budget
+ai-field-alex-g,acme_corp,products,list_price_usd,acme_corp_glossary,product,List Price
+ai-field-alex-g,acme_corp,products,cost_usd,acme_corp_glossary,product,Product Cost
+ai-field-alex-g,acme_corp,products,category_id,acme_corp_glossary,product,Product Category
+ai-field-alex-g,acme_corp,support_tickets,first_response_at,acme_corp_glossary,customer_success_and_support,First Response Time
+ai-field-alex-g,acme_corp,support_tickets,created_at,acme_corp_glossary,customer_success_and_support,First Response Time
+ai-field-alex-g,acme_corp,support_tickets,resolved_at,acme_corp_glossary,customer_success_and_support,Resolution Time
+ai-field-alex-g,acme_corp,support_tickets,created_at,acme_corp_glossary,customer_success_and_support,Resolution Time
+ai-field-alex-g,acme_corp,support_tickets,csat_score,acme_corp_glossary,customer_success_and_support,CSAT Score
+ai-field-alex-g,acme_corp,support_tickets,priority,acme_corp_glossary,customer_success_and_support,Ticket Priority
+ai-field-alex-g,acme_corp,employees,employment_status,acme_corp_glossary,people_and_hr,Headcount
+ai-field-alex-g,acme_corp,employees,hire_date,acme_corp_glossary,people_and_hr,Headcount
+ai-field-alex-g,acme_corp,employees,termination_date,acme_corp_glossary,people_and_hr,Headcount
+ai-field-alex-g,acme_corp,employees,hire_date,acme_corp_glossary,people_and_hr,Hire Date
+ai-field-alex-g,acme_corp,employees,hire_date,acme_corp_glossary,people_and_hr,Tenure
+ai-field-alex-g,acme_corp,employees,termination_date,acme_corp_glossary,people_and_hr,Tenure
+ai-field-alex-g,acme_corp,employee_role_history,start_date,acme_corp_glossary,people_and_hr,Tenure
+ai-field-alex-g,acme_corp,employee_role_history,end_date,acme_corp_glossary,people_and_hr,Tenure
+ai-field-alex-g,acme_corp,employees,department_id,acme_corp_glossary,people_and_hr,Department
+ai-field-alex-g,acme_corp,employees,job_title_id,acme_corp_glossary,people_and_hr,Job Title
+ai-field-alex-g,acme_corp,job_titles,level,acme_corp_glossary,people_and_hr,Career Level
+ai-field-alex-g,acme_corp,job_titles,min_salary,acme_corp_glossary,people_and_hr,Salary Band
+ai-field-alex-g,acme_corp,job_titles,max_salary,acme_corp_glossary,people_and_hr,Salary Band
+ai-field-alex-g,acme_corp,compensation,base_salary,acme_corp_glossary,people_and_hr,Salary Band
+ai-field-alex-g,acme_corp,compensation,change_type,acme_corp_glossary,people_and_hr,Compensation Event
+ai-field-alex-g,acme_corp,compensation,base_salary,acme_corp_glossary,people_and_hr,Base Salary
+ai-field-alex-g,acme_corp,compensation,equity_grant_usd,acme_corp_glossary,people_and_hr,Equity Grant
+ai-field-alex-g,acme_corp,performance_reviews,overall_rating,acme_corp_glossary,people_and_hr,Performance Review
+ai-field-alex-g,acme_corp,performance_reviews,numeric_score,acme_corp_glossary,people_and_hr,Performance Review
+ai-field-alex-g,acme_corp,employee_training,completion_status,acme_corp_glossary,people_and_hr,Training Completion
+ai-field-alex-g,acme_corp,employee_training,score,acme_corp_glossary,people_and_hr,Training Completion
+ai-field-alex-g,acme_corp,employees,office_id,acme_corp_glossary,people_and_hr,Office
+ai-field-alex-g,acme_corp,vendor_contracts,annual_spend_usd,acme_corp_glossary,finance_and_procurement,Annual Vendor Spend
+ai-field-alex-g,acme_corp,projects,budget_usd,acme_corp_glossary,operations_and_projects,Project Budget
+ai-field-alex-g,acme_corp,projects,spend_usd,acme_corp_glossary,operations_and_projects,Project Budget
+ai-field-alex-g,acme_corp,project_assignments,allocation_pct,acme_corp_glossary,operations_and_projects,Project Assignment

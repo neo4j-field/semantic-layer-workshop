@@ -1,8 +1,0 @@
-constraint_catalog,constraint_schema,constraint_name,constraint_type,table_name,column_name,ordinal_position,referenced_table,referenced_column
-ai-field-zac,demo_ecommerce,customers.pk$,PRIMARY KEY,customers,customer_id,1,customers,customer_id
-ai-field-zac,demo_ecommerce,order_items.fk_order,FOREIGN KEY,order_items,order_id,1,orders,order_id
-ai-field-zac,demo_ecommerce,order_items.fk_product,FOREIGN KEY,order_items,product_id,1,products,product_id
-ai-field-zac,demo_ecommerce,order_items.pk$,PRIMARY KEY,order_items,order_item_id,1,order_items,order_item_id
-ai-field-zac,demo_ecommerce,orders.fk_customer,FOREIGN KEY,orders,customer_id,1,customers,customer_id
-ai-field-zac,demo_ecommerce,orders.pk$,PRIMARY KEY,orders,order_id,1,orders,order_id
-ai-field-zac,demo_ecommerce,products.pk$,PRIMARY KEY,products,product_id,1,products,product_id
