@@ -28,7 +28,7 @@ Run 2a before 2b. The business graph builds on top of the metadata graph.
 
 ## Prerequisites
 
-- Environment setup complete: [`../setup/environment-setup.md`](../setup/environment-setup.md)
+- Environment setup complete: [`../module-0/environment-setup.md`](../module-0/environment-setup.md)
 - Neo4j instance running (AuraDB or Desktop)
 - `BIGQUERY_DATASET_ID=acme_corp` set in `.env`
 

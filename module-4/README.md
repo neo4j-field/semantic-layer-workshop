@@ -6,13 +6,13 @@ Build a semantic layer from **CSV files describing your own schema** — no BigQ
 
 ## How It Works
 
-You describe your schema in CSV files placed in `workshop/datasets/user/csv/`. The CSV connector reads those files and creates the same graph structure as the BigQuery connector: `Database → Schema → Table → Column` with FK relationships and optional business term enrichment.
+You describe your schema in CSV files placed in `datasets/user/csv/`. The CSV connector reads those files and creates the same graph structure as the BigQuery connector: `Database → Schema → Table → Column` with FK relationships and optional business term enrichment.
 
 Once loaded, connect the same MCP server to query your data.
 
 ## Setup
 
-1. Add your schema CSV files to `workshop/datasets/user/csv/`
+1. Add your schema CSV files to `datasets/user/csv/`
 2. Run the notebook: [`4_bring_your_own_data.ipynb`](4_bring_your_own_data.ipynb)
 3. Connect Claude Desktop using the MCP config in [Module 3](../module-3/README.md)
 
@@ -27,12 +27,12 @@ See the CSV Format section in the notebook for full details. The minimum require
 | `table_info.csv` | Tables — **include descriptions for better search accuracy** |
 | `column_info.csv` | Columns — **descriptions are the most important input** |
 | `column_references_info.csv` | Foreign key relationships between columns |
-| `value_info.csv` | values for enriched column information (e.g. status codes, types, dates) |
 
 Optional enrichment files:
 
 | File | What It Describes |
 |------|------------------|
+| `value_info.csv` | Enumerated values for categorical columns (e.g. `active`, `cancelled`, `pending`) |
 | `glossary_info.csv` | A named business glossary |
 | `category_info.csv` | Groupings within the glossary |
 | `business_term_info.csv` | Individual business terms with definitions |
