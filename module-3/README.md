@@ -26,7 +26,7 @@ Add both to your MCP configuration file. Below is the Claude Desktop configurati
       "command": "uvx",
       "args": [
         "--from",
-        "neocarta[mcp]@0.3.0",
+        "neocarta[mcp]@0.4.0",
         "neocarta-mcp"
       ],
       "env": {

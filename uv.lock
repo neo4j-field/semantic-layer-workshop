@@ -805,7 +805,7 @@ wheels = [
 
 [[package]]
 name = "neocarta"
-version = "0.3.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "google-cloud-bigquery", extra = ["pandas"] },
@@ -818,9 +818,9 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "sqlglot" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a7/0f/5b304762150fef989b809e51e9a7238055264f060b98064738f9894bb4d1/neocarta-0.3.0.tar.gz", hash = "sha256:d1e38b3a1103bed9ee1dcf3a91ee145f7a6fd80b29f2bdfea3d4a9ccde27c483", size = 87932 }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/87/819423e176424b29a2ec0647d15855716c6bd24292eb3599b92bd2d71019/neocarta-0.4.0.tar.gz", hash = "sha256:eaa21c660507164de6396b6636892d3a60e00732b9b5c056bf24c411da7a3d90", size = 99679 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/81/bfa80a7ed2f2de7319b78b2a1b19402f9420b72948c772310f956d3b8bc4/neocarta-0.3.0-py3-none-any.whl", hash = "sha256:95894a38acdeaca453fc8119569e01e8f01a7e95b305488449573d28297c51b1", size = 104013 },
+    { url = "https://files.pythonhosted.org/packages/82/56/988d56ec988d53b5ab8faa660b9c7ee485b7ee677f665588c8f5c19d72f3/neocarta-0.4.0-py3-none-any.whl", hash = "sha256:ed6796a7ae16a091f25012d9ddde0a65a641a5b91f91e0fb06c04ecde830338a", size = 124472 },
 ]
 
 [[package]]
@@ -1415,7 +1415,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "ipykernel", specifier = ">=7.2.0" },
-    { name = "neocarta", specifier = ">=0.3.0" },
+    { name = "neocarta", specifier = ">=0.4.0" },
     { name = "python-dotenv", specifier = ">=1.2.2" },
 ]
 
