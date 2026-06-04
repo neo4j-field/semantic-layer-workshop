@@ -40,6 +40,12 @@ Answer
   gcloud beta services mcp enable bigquery.googleapis.com --project=YOUR_PROJECT_ID
   ```
 
+> **OpenAI only.** This version of the workshop supports **OpenAI models and
+> embeddings exclusively** — for both the agent LLM (`AGENT_MODEL`) and the
+> semantic-search embeddings (`EMBEDDING_MODEL`). A single `OPENAI_API_KEY`
+> covers both. Other providers (Gemini, Cohere, Azure, Bedrock) are not
+> supported here.
+
 > **Embeddings must match Module 2.** The agent forwards `EMBEDDING_MODEL`
 > (default `text-embedding-3-small`) and `EMBEDDING_DIMENSIONS` (default `768`)
 > to the neocarta server. These must match the values used to build the graph
@@ -69,9 +75,11 @@ Agent: Acme Graph DB Enterprise contributes the most ...
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `AGENT_MODEL` | `gpt-4o-mini` | Any [LiteLLM](https://docs.litellm.ai/docs/providers)-supported model string |
-| `EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model for semantic search |
+| `AGENT_MODEL` | `gpt-4o-mini` | OpenAI chat model for the agent (e.g. `gpt-4o`, `gpt-4o-mini`) |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model for semantic search |
 | `EMBEDDING_DIMENSIONS` | `768` | Embedding vector dimensions |
+
+> Only OpenAI models are supported in this version — see the OpenAI-only note above.
 
 > Having trouble reaching the remote BigQuery MCP server? You can swap in the
 > local **MCP Toolbox for Databases** as a drop-in replacement — see

@@ -67,9 +67,9 @@ _mcp_env_candidates = {
     "EMBEDDING_MODEL": os.getenv("EMBEDDING_MODEL", "text-embedding-3-small"),
     # Must match what was used to build the graph in Module 2 (defaults to 768).
     "EMBEDDING_DIMENSIONS": os.getenv("EMBEDDING_DIMENSIONS", "768"),
-    # Provider credentials — set the ones your EMBEDDING_MODEL needs.
+    # This version supports OpenAI embeddings only, so OPENAI_API_KEY is required.
     "OPENAI_API_KEY": os.getenv("OPENAI_API_KEY"),
-    # The below models are supported in the Neocarta MCP server v0.6.0+
+    # The below providers are only supported in the Neocarta MCP server v0.6.0+
     # "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY"),  # noqa: ERA001
     # "COHERE_API_KEY": os.getenv("COHERE_API_KEY"),  # noqa: ERA001
     # "AZURE_API_KEY": os.getenv("AZURE_API_KEY"),  # noqa: ERA001
