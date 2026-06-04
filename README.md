@@ -30,7 +30,7 @@ Natural language question
 | [Setup](module-0/README.md) | Accounts, API keys, and environment configuration |
 | [Module 1: Introduction](module-1/README.md) | Why semantic layers, why graph, how the architecture works |
 | [Module 2: Build the Semantic Layer](module-2/README.md) | ETL pipeline: BigQuery → Neo4j graph + vector embeddings |
-| [Module 3: Run an Agent](module-3/README.md) | Connect Claude Desktop via MCP and explore the ACME dataset |
+| [Module 3: Run an Agent](module-3/README.md) | Run a CLI agent over MCP and explore the ACME dataset (Claude Desktop optional) |
 | [Module 4: Bring Your Own Data](module-4/README.md) | Load any schema into Neo4j using CSV files |
 
 ## Getting Started
