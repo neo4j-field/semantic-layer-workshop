@@ -100,6 +100,29 @@ Then re-run the failing command.
 gcloud auth application-default login
 ```
 
+### Still can't reach the remote BigQuery MCP server?
+
+The remote BigQuery MCP API (`https://bigquery.googleapis.com/mcp`) is in beta and
+may be unavailable in some regions or projects. As a fallback, run the local
+[**MCP Toolbox for Databases**](https://googleapis.github.io/genai-toolbox/) instead — it exposes
+an equivalent `execute_sql` tool over a local stdio server, so the agent's tool
+allowlist works unchanged.
+
+Replace the `bigquery_mcp_params` block in [`../module-3/3_agent.py`](../module-3/3_agent.py) with a stdio server:
+
+```python
+bigquery_mcp_params = {
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "@toolbox-sdk/server", "--prebuilt", "bigquery", "--stdio"],
+    "env": {"BIGQUERY_PROJECT": os.getenv("GCP_PROJECT_ID")},
+}
+```
+
+This uses your existing `gcloud` Application Default Credentials, so no extra auth
+setup is required. (This is also the configuration used for the Claude Desktop
+path in [Module 3](../module-3/README.md#alternative-claude-desktop).)
+
 ---
 
 ## 4. OpenAI API Errors

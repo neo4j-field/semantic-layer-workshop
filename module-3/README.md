@@ -2,73 +2,92 @@
 
 ## What You'll Do
 
-Connect Claude Desktop (or any MCP-compatible application) to the semantic layer built in Module 2. Ask natural language questions about the ACME Corp dataset and observe how the agent uses Neo4j to find the right tables before generating SQL.
+Run a self-contained command-line agent that connects to the semantic layer built in Module 2. Ask natural language questions about the ACME Corp dataset and watch the agent use Neo4j to find the right tables before generating and executing SQL — no external chat application required.
+
+The agent ([`3_agent.py`](3_agent.py)) is a LangGraph Text2SQL agent wired to two MCP servers:
+
+| MCP server | Transport | Role |
+|---|---|---|
+| **neocarta** | `stdio` (via `uvx`) | Semantic layer retrieval — searches the Neo4j graph for relevant schema |
+| **BigQuery** | remote HTTP | Query execution — the agent is allowlisted to the `execute_sql` tool only |
+
+```
+Your question
+      ↓
+neocarta MCP → relevant tables, columns, FK paths (from Neo4j)
+      ↓
+LLM (SQL generation)
+      ↓
+BigQuery MCP → execute_sql
+      ↓
+Answer
+```
 
 ## Prerequisites
 
 - Semantic layer graph built and accessible (Module 2 complete)
-- Agentic application installed or accessible
-  - [Claude Desktop Install](https://claude.ai/download)
+- Environment setup complete: [`../module-0/README.md`](../module-0/README.md)
+- The following set in your `.env` (see [`.env.example`](../.env.example)):
+  - `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`
+  - `OPENAI_API_KEY`
+  - `GCP_PROJECT_ID`, `BIGQUERY_DATASET_ID`
+- Google Cloud Application Default Credentials, used by the BigQuery MCP server:
+  ```bash
+  gcloud auth application-default login
+  ```
+- The BigQuery MCP API enabled on your project:
+  ```bash
+  gcloud beta services mcp enable bigquery.googleapis.com --project=YOUR_PROJECT_ID
+  ```
 
-## MCP Configuration
+> **OpenAI only.** This version of the workshop supports **OpenAI models and
+> embeddings exclusively** — for both the agent LLM (`AGENT_MODEL`) and the
+> semantic-search embeddings (`EMBEDDING_MODEL`). A single `OPENAI_API_KEY`
+> covers both. Other providers (Gemini, Cohere, Azure, Bedrock) are not
+> supported here.
 
-At least two MCP servers are needed:
+> **Embeddings must match Module 2.** The agent forwards `EMBEDDING_MODEL`
+> (default `text-embedding-3-small`) and `EMBEDDING_DIMENSIONS` (default `768`)
+> to the neocarta server. These must match the values used to build the graph
+> in Module 2, or semantic search will fail.
 
-* Semantic layer context retrieval MCP server (neocarta MCP server)
-* Query execution MCP server (BigQuery MCP server)
+## Run It
 
-Add both to your MCP configuration file. Below is the Claude Desktop configuration.
+From the repository root:
 
-```json
-{
-  "mcpServers": {
-    "neocarta": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "neocarta[mcp]@0.4.0",
-        "neocarta-mcp"
-      ],
-      "env": {
-        "NEO4J_URI": "neo4j+s://xxxxxxxx.databases.neo4j.io",
-        "NEO4J_USERNAME": "neo4j",
-        "NEO4J_PASSWORD": "your-password",
-        "NEO4J_DATABASE": "neo4j",
-        "OPENAI_API_KEY": "sk-...",
-        "EMBEDDING_MODEL": "text-embedding-3-small",
-        "EMBEDDING_DIMENSIONS": "768"
-      }
-    },
-    "bigquery": {
-      "command": "npx",
-      "args": ["-y", "@toolbox-sdk/server", "--prebuilt", "bigquery", "--stdio"],
-      "env": {
-        "BIGQUERY_PROJECT": "your-gcp-project-id"
-      }
-    }
-  }
-}
+```bash
+uv run module-3/3_agent.py
 ```
 
-Replace all placeholder values with your credentials, then restart your application.
+You'll get an interactive prompt. Ask a question, watch the tool calls, and type `exit` (or `Ctrl-D`) to quit.
 
-Note that in order to effectively use the Neo4j semantic layer, you may need to disable tooling in the query MCP server. For example, the BigQuery MCP server exposes tools to gather schema components before query generation. These tools may be disabled in you agent application.
+```
+===================================== Chat =====================================
+Ask a question about the dataset, or type 'exit' to quit.
 
-| Tool | Enabled |
-|------|---------|
-| `list_dataset_ids` | ❌ |
-| `search_catalog` | ❌ |
-| `get_dataset_info` | ❌ |
-| `ask_data_insights` | ❌ |
-| `list_table_ids` | ❌ |
-| `analyze_contribution` | ❌ |
-| `get_table_info` | ❌ |
-| `forecast` | ❌ |
-| `execute_sql` | ✅ |
+> Which product line contributes the most to total ARR?
+Calling tools: get_context_by_table_hybrid_search
+Calling tools: execute_sql
+Agent: Acme Graph DB Enterprise contributes the most ...
+```
+
+### Optional configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `AGENT_MODEL` | `gpt-4o-mini` | OpenAI chat model for the agent (e.g. `gpt-4o`, `gpt-4o-mini`) |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model for semantic search |
+| `EMBEDDING_DIMENSIONS` | `768` | Embedding vector dimensions |
+
+> Only OpenAI models are supported in this version — see the OpenAI-only note above.
+
+> Having trouble reaching the remote BigQuery MCP server? You can swap in the
+> local **MCP Toolbox for Databases** as a drop-in replacement — see
+> [BigQuery MCP Server Not Responding](../reference/troubleshooting.md#3-bigquery-mcp-server-not-responding).
 
 ## Exploring the ACME Dataset
 
-Once connected, try these questions. Watch the tool traces to see how the semantic layer is informing query generation.
+Once running, try these questions. Watch the tool traces to see how the semantic layer is informing query generation.
 
 More information on these example questions may be found in the [Example Questions reference file](../reference/example-questions.md).
 
@@ -165,6 +184,57 @@ More information on these example questions may be found in the [Example Questio
 | Massive Dynamic | Enterprise | 95 | Active | 1 | 5.0 | 2.0 |
 
 **Insight:** A clear positive correlation emerges between health score and support quality. The churned customer (Umbrella Biotech, score 30) had the lowest CSAT (3.0) and the longest resolution time (49 hrs) of any rated ticket. Conversely, the two highest-scoring customers — Massive Dynamic (95) and Globex Financial (87) — had perfect CSAT scores and the fastest resolution times (2 hrs and 7 hrs respectively). This suggests that support responsiveness is both a leading indicator of and contributor to customer health. Customers with CSAT scores below 4.0 or resolution times above 30 hours warrant proactive CSM outreach.
+
+## Alternative: Claude Desktop
+
+Prefer a graphical chat client? You can connect the same semantic layer to [Claude Desktop](https://claude.ai/download) (or any MCP-compatible application) instead of running the CLI agent. Add both MCP servers to your configuration file:
+
+```json
+{
+  "mcpServers": {
+    "neocarta": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "neocarta[mcp]@0.4.0",
+        "neocarta-mcp"
+      ],
+      "env": {
+        "NEO4J_URI": "neo4j+s://xxxxxxxx.databases.neo4j.io",
+        "NEO4J_USERNAME": "neo4j",
+        "NEO4J_PASSWORD": "your-password",
+        "NEO4J_DATABASE": "neo4j",
+        "OPENAI_API_KEY": "sk-...",
+        "EMBEDDING_MODEL": "text-embedding-3-small",
+        "EMBEDDING_DIMENSIONS": "768"
+      }
+    },
+    "bigquery": {
+      "command": "npx",
+      "args": ["-y", "@toolbox-sdk/server", "--prebuilt", "bigquery", "--stdio"],
+      "env": {
+        "BIGQUERY_PROJECT": "your-gcp-project-id"
+      }
+    }
+  }
+}
+```
+
+Replace all placeholder values with your credentials, then restart the application.
+
+To effectively use the Neo4j semantic layer, disable the schema-discovery tools the BigQuery server exposes so the agent relies on neocarta for schema retrieval and only uses BigQuery to execute SQL:
+
+| Tool | Enabled |
+|------|---------|
+| `list_dataset_ids` | ❌ |
+| `search_catalog` | ❌ |
+| `get_dataset_info` | ❌ |
+| `ask_data_insights` | ❌ |
+| `list_table_ids` | ❌ |
+| `analyze_contribution` | ❌ |
+| `get_table_info` | ❌ |
+| `forecast` | ❌ |
+| `execute_sql` | ✅ |
 
 ## What's Next
 
